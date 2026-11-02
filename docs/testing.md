@@ -1,0 +1,18 @@
+# 测试与验收
+
+先按[快速开始](quickstart.md)准备环境，再运行 `python tools/run_upstream_tests.py --backend jittor --evidence "$STATE/official.json"`。独立原生环境改为 `--backend torch`。默认精选三个 CPU 节点：序列化字节格式、内存读写、零尺寸张量。可在命令尾部指定快照中的其他官方节点。
+
+工具校验官方源码及安装 wheel 完整文件，复制原文 tests 与 data 到外部临时目录，隔离插件配置，记录每节点 setup/call/teardown。全部 skip/xfail 不能视为通过。原始记录不可覆盖。
+
+<a id="acceptance"></a>
+## 验收标准
+
+- 未验证：没有匹配证据或验收深度不足；失败指选定配置确实执行失败，阻塞指缺少环境条件，不适用需说明原因。
+- L1：官方 API 在真实设备执行成功。CPU/CUDA/ROCm/Ascend 分别验收，设备实际放置和零 fallback 是每层前提。
+- L2：独立同版本 PyTorch、相同输入/seed/dtype/设备对照。序列化比较 keys、shape、dtype、逐值及文件字节；反向传播不适用于存储操作。涉及可微运算时，比较输出/损失和所有相关输入及参数梯度，包含 None/零/NaN/Inf 掩码，声明每 dtype 的有限 atol/rtol。
+- L3：若宣称训练或恢复，增加多步损失、参数、优化器轨迹与 checkpoint 恢复。
+- L4：相同配置预热/同步、现实规模速度与峰值内存，预先声明性能门槛。
+
+每任务预选当前设备能运行的模型/数据规模、dtype、设备、容差和目标等级；只对相同配置作原生参考。未选脚本或不可用硬件保留未验证，不阻塞可运行配置。每个被验收节点需记录实际设备放置，等级依据节点断言及对应对照证据确定。
+
+维护工具回归：`python -m pytest -q tests`；源码与生成页：`python tools/upstream_inventory.py`、`python tools/support_matrix.py`。

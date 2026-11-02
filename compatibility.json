@@ -1,0 +1,15 @@
+{
+  "package": "jittor-safetensors",
+  "module": "jittor_safetensors",
+  "upstream": {
+    "package": "safetensors",
+    "version": "0.8.0",
+    "commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6"
+  },
+  "framework": {
+    "version": "2.0.2",
+    "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "compat_commit": "f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0"
+  },
+  "adapter_required": false
+}

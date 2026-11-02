@@ -1,0 +1,3 @@
+# Repository rules
+
+Synchronize main before editing; preserve local changes. Keep official source bytes and licenses unchanged. Generic tensor behavior belongs in Jittor or jittor-compat; this recipe contains no adapter. CPU and accelerator claims require actual execution and independent reference evidence. Run host tests, inventory/support consistency and packaging checks before committing. Store logs, model files and compilation caches outside the checkout. Keep Chinese and English documentation paired. Generate support/validation with tools/support_matrix.py; retain stable task anchors, unit tests first and per-device evidence links. Stage explicit files only.

@@ -1,0 +1,542 @@
+[
+  {
+    "kind": "test",
+    "node": "tests/test_flax_comparison.py::LoadTestCase::test_zero_sized",
+    "source": "bindings/python/tests/test_flax_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_flax_comparison.py::LoadTestCase::test_deserialization_safe",
+    "source": "bindings/python/tests/test_flax_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_flax_comparison.py::LoadTestCase::test_deserialization_safe_open",
+    "source": "bindings/python/tests/test_flax_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_flax_comparison.py::LoadTestCase::test_loading_without_ml_dtype",
+    "source": "bindings/python/tests/test_flax_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_handle.py::ReadmeTestCase::test_numpy_example",
+    "source": "bindings/python/tests/test_handle.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_handle.py::ReadmeTestCase::test_fsspec",
+    "source": "bindings/python/tests/test_handle.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_handle.py::ReadmeTestCase::test_fsspec_s3",
+    "source": "bindings/python/tests/test_handle.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_mlx_comparison.py::LoadTestCase::test_zero_sized",
+    "source": "bindings/python/tests/test_mlx_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_mlx_comparison.py::LoadTestCase::test_deserialization_safe",
+    "source": "bindings/python/tests/test_mlx_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_mlx_comparison.py::LoadTestCase::test_deserialization_safe_open",
+    "source": "bindings/python/tests/test_mlx_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_multithreaded.py::test_multithreaded_roundtripping_numpy",
+    "source": "bindings/python/tests/test_multithreaded.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_multithreaded.py::test_multithreaded_roundtripping_torch",
+    "source": "bindings/python/tests/test_multithreaded.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::SafeTestCase::test_zero_sized",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::SafeTestCase::test_deserialization_safe",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::WithOpenCase::test_paddle_tensor_cpu",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::WithOpenCase::test_paddle_tensor_gpu",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::WithOpenCase::test_paddle_slice_cpu",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::WithOpenCase::test_paddle_slice_gpu",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::SaveLoadCase::test_in_memory",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::SaveLoadCase::test_save_load_cpu",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_paddle_comparison.py::SaveLoadCase::test_odd_dtype",
+    "source": "bindings/python/tests/test_paddle_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_safe_open_round_trip",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_get_tensors_round_trip",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_load_file_round_trip",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_default_backend_unchanged",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_get_slice",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_load_model",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_invalid_backend_string_raises",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_truncated_header_is_rejected",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_data_offset_overflow_is_rejected",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pread_backend.py::PreadBackendTests::test_numpy_framework",
+    "source": "bindings/python/tests/test_pread_backend.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_serialization",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_odd_dtype",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_complex",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_odd_dtype_fp8_e4m3fn",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_odd_dtype_fp8_e5m2",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_odd_dtype_fp8_e8m0",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_odd_dtype_fp8_fnuz",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_odd_dtype_fp4",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_zero_sized",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_multiple_zero_sized",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_disjoint_tensors_shared_storage",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_meta_tensor",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_in_memory",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_mps_with_device_index",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_gpu",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_gpu_default_device",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_mps",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_mps_fp4",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_mps_slice",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_npu",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_hpu",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_anonymous_accelerator",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_sparse",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::TorchTestCase::test_bogus",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::LoadTestCase::test_deserialization_safe",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::LoadTestCase::test_deserialization_device",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::LoadTestCase::test_deserialization_safe_gpu",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::LoadTestCase::test_deserialization_safe_gpu_slice",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::LoadTestCase::test_deserialization_safe_device_1",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::SliceTestCase::test_cannot_serialize_a_non_contiguous_tensor",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::SliceTestCase::test_cannot_serialize_shared",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::SliceTestCase::test_deserialization_slice",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_comparison.py::SliceTestCase::test_deserialization_metadata",
+    "source": "bindings/python/tests/test_pt_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_is_complete",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_find_shared_tensors",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_find_shared_non_shared_tensors",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_end_ptr",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_remove_duplicate_names",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_failure",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_save",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_workaround",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_workaround_works_with_different_on_file_names",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_workaround_non_contiguous",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_workaround_copy",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_difference_with_torch",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_pt_model.py::TorchModelTestCase::test_difference_torch_odd",
+    "source": "bindings/python/tests/test_pt_model.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::test_safetensor_error_module_is_importable",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_serialization",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_deserialization",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_deserialization_metadata",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_serialization_order_invariant",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_serialization_forces_alignment",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_serialization_metadata",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_serialization_no_big_endian",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_accept_path",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::TestCase::test_pt_sf_save_model_overlapping_storage",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::WindowsTestCase::test_get_correctly_dropped",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ErrorsTestCase::test_file_not_found",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ReadmeTestCase::test_numpy_example",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ReadmeTestCase::test_numpy_bool",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ReadmeTestCase::test_torch_example",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ReadmeTestCase::test_exception",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ReadmeTestCase::test_torch_slice",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_simple.py::ReadmeTestCase::test_numpy_slice",
+    "source": "bindings/python/tests/test_simple.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_tf_comparison.py::SafeTestCase::test_zero_sized",
+    "source": "bindings/python/tests/test_tf_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_tf_comparison.py::SafeTestCase::test_deserialization_safe",
+    "source": "bindings/python/tests/test_tf_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_tf_comparison.py::SafeTestCase::test_bfloat16",
+    "source": "bindings/python/tests/test_tf_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_tf_comparison.py::SafeTestCase::test_deserialization_safe_open",
+    "source": "bindings/python/tests/test_tf_comparison.py"
+  },
+  {
+    "kind": "test",
+    "node": "tests/test_threadable.py::TestCase::test_serialize_file_releases_gil",
+    "source": "bindings/python/tests/test_threadable.py"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/api/flax.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/api/numpy.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/api/paddle.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/api/tensorflow.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/api/torch.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/convert-weights.md"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/index.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/metadata_parsing.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/speed.mdx"
+  },
+  {
+    "kind": "guide",
+    "source": "docs/source/torch_shared_tensors.mdx"
+  }
+]

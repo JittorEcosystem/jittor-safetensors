@@ -1,0 +1,7 @@
+{
+  "cpu": [
+    "tests/test_pt_comparison.py::TorchTestCase::test_serialization",
+    "tests/test_pt_comparison.py::TorchTestCase::test_in_memory",
+    "tests/test_pt_comparison.py::TorchTestCase::test_zero_sized"
+  ]
+}

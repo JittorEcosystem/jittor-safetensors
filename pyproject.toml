@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "jittor-safetensors"
+version = "0.1.0"
+description = "Pinned Safetensors validation and examples for Jittor compat"
+requires-python = ">=3.10"
+dependencies = ["safetensors==0.8.0"]
+license = {text = "Apache-2.0"}
+[project.optional-dependencies]
+candidate = ["jittor @ https://github.com/Jittor/jittor/archive/f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0.zip", "jittor-compat @ https://github.com/Jittor/jittor/archive/f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0.zip#subdirectory=compat"]
+test = ["pytest>=7", "build"]
+[tool.setuptools.packages.find]
+include = ["jittor_safetensors*"]
