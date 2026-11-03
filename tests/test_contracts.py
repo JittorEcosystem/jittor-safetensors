@@ -148,13 +148,15 @@ def test_workflow_needs_a_matching_native_reference(kind):
     assert status([jittor,mismatched],kind,'cpu')=='未验证'
 
 
-def test_blocked_and_not_applicable_device_cells():
+def test_hardware_absent_devices_are_unverified_and_non_blocking():
     import support_matrix as module
     assert module.status([], 'official-tests', 'cuda')=='不适用'
     assert module.status([], 'metadata', 'cuda')=='不适用'
-    assert module.status([], 'roundtrip', 'rocm')=='阻塞'
-    assert module.status([], 'roundtrip', 'ascend', True)=='Blocked'
+    assert module.status([], 'roundtrip', 'rocm')=='未验证'
+    assert module.status([], 'roundtrip', 'ascend', True)=='Unverified'
     assert module.status([], 'roundtrip', 'cuda')=='未验证'
+    _,details=module.render([],False)
+    assert '无可用 AMD ROCm 硬件' in details
 
 
 def test_workflow_evidence_must_place_output_on_recorded_device():

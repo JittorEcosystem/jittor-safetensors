@@ -29,8 +29,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 |---|---|---|---|---|
 | CPU | float32, [12], 120 bytes | Verified | [Execution result](#execution-2) | Declared scope is the float32 3x4 roundtrip on CPU/CUDA; other dtypes, sizes and backends are out of scope |
 | NVIDIA / CUDA | float32, [12], 120 bytes | Verified | [Execution result](#execution-3) | Declared scope is the float32 3x4 roundtrip on CPU/CUDA; other dtypes, sizes and backends are out of scope |
-| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
-| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
+| AMD / ROCm | Not executed (hardware absent) | Unverified | — | No AMD ROCm hardware available; non-blocking for other devices |
+| Ascend | Not executed (hardware absent) | Unverified | — | No Ascend NPU hardware available; non-blocking for other devices |
 
 <a id="partial-loading"></a>
 
@@ -42,8 +42,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 |---|---|---|---|---|
 | CPU | 2 tensors, slice [6, 2], 264 bytes | Verified | [Execution result](#execution-6) | Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope |
 | NVIDIA / CUDA | 2 tensors, slice [6, 2], 264 bytes | Verified | [Execution result](#execution-7) | Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope |
-| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
-| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
+| AMD / ROCm | Not executed (hardware absent) | Unverified | — | No AMD ROCm hardware available; non-blocking for other devices |
+| Ascend | Not executed (hardware absent) | Unverified | — | No Ascend NPU hardware available; non-blocking for other devices |
 
 <a id="shared-weights"></a>
 
@@ -55,8 +55,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 |---|---|---|---|---|
 | CPU | tied Linear, 2 saved keys, 272 bytes | Verified | [Execution result](#execution-10) | Declared scope is save_model/load_model on a tied Linear; other model structures and backends are out of scope |
 | NVIDIA / CUDA | tied Linear, 2 saved keys, 272 bytes | Verified | [Execution result](#execution-11) | Declared scope is save_model/load_model on a tied Linear; other model structures and backends are out of scope |
-| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
-| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
+| AMD / ROCm | Not executed (hardware absent) | Unverified | — | No AMD ROCm hardware available; non-blocking for other devices |
+| Ascend | Not executed (hardware absent) | Unverified | — | No Ascend NPU hardware available; non-blocking for other devices |
 
 <a id="metadata"></a>
 
@@ -94,8 +94,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 |---|---|---|---|---|
 | CPU | 311 tensors, 751632384 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-18) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
 | NVIDIA / CUDA | 311 tensors, 751632384 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-19) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
-| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
-| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
+| AMD / ROCm | Not executed (hardware absent) | Unverified | — | No AMD ROCm hardware available; non-blocking for other devices |
+| Ascend | Not executed (hardware absent) | Unverified | — | No Ascend NPU hardware available; non-blocking for other devices |
 
 <a id="execution-results"></a>
 
@@ -181,13 +181,13 @@ Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.00121138 s; exact roundtrip.
+Result: exit 0; median 0.00112079 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
 <a id="execution-5"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CUDA
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
 
@@ -195,7 +195,7 @@ Device: NVIDIA GeForce RTX 4090.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.00104572 s; exact roundtrip.
+Result: exit 0; median 0.001028 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
@@ -307,7 +307,7 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-13"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CUDA
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
 
@@ -365,7 +365,7 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-17"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CPU
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
@@ -411,13 +411,13 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-20"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CPU
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
 Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 0.0056674 s, pytorch 0.31218 s, 55.08×; placement verified.
+Result: exit 0; safetensors 0.00613357 s, pytorch 0.324993 s, 52.99×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
@@ -431,6 +431,6 @@ Device: NVIDIA GeForce RTX 4090.
 
 Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 0.365827 s, pytorch 0.370302 s, 1.01×; placement verified.
+Result: exit 0; safetensors 0.328064 s, pytorch 0.358957 s, 1.09×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.

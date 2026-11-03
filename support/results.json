@@ -411,15 +411,15 @@
       "seed": 0,
       "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
       "payload_bytes": 120,
-      "median_seconds": 0.0012113810516893864,
+      "median_seconds": 0.0011207940988242626,
       "seconds": [
-        1.228434870019555,
-        0.001976286992430687,
-        0.0013407748192548752,
-        0.0012063211761415005,
-        0.0012113810516893864,
-        0.0011780769564211369,
-        0.0012082639150321484
+        1.0651578148826957,
+        0.001508283894509077,
+        0.0011463616974651814,
+        0.0011207940988242626,
+        0.0010639363899827003,
+        0.0011037513613700867,
+        0.0010177986696362495
       ],
       "placement": {
         "input": "cpu",
@@ -442,7 +442,7 @@
       "device": "cuda",
       "warmup": 2,
       "iterations": 5,
-      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
@@ -474,15 +474,15 @@
       "seed": 0,
       "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
       "payload_bytes": 120,
-      "median_seconds": 0.0010457211174070835,
+      "median_seconds": 0.001027998048812151,
       "seconds": [
-        0.003895434085279703,
-        0.0012178136967122555,
-        0.0011228658258914948,
-        0.0010242112912237644,
-        0.0009974311105906963,
-        0.0010457211174070835,
-        0.0009595891460776329
+        0.19089248683303595,
+        0.0012247092090547085,
+        0.0009792768396437168,
+        0.0009566438384354115,
+        0.0009235809557139874,
+        0.0018169055692851543,
+        0.001027998048812151
       ],
       "placement": {
         "input": "cpu",
@@ -922,7 +922,7 @@
       "compat_commit": null,
       "fallback_before": null,
       "framework_payload_sha256": null,
-      "file_sha256": "e2d455fb21770dafb92d5c898d0180a4fa0b2296aebcbb5ea779256dbe699c2c",
+      "file_sha256": "7080890d92a6deba8a7a6dfb2e36eb60353ca64948ea4c48634a74784df2c215",
       "file_bytes": 272,
       "saved_keys": [
         "a.bias",
@@ -956,7 +956,7 @@
       "device": "cuda",
       "warmup": 1,
       "iterations": 1,
-      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
@@ -981,15 +981,15 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "device_name": "NVIDIA GeForce RTX 4090",
-      "file_sha256": "7080890d92a6deba8a7a6dfb2e36eb60353ca64948ea4c48634a74784df2c215",
+      "file_sha256": "e2d455fb21770dafb92d5c898d0180a4fa0b2296aebcbb5ea779256dbe699c2c",
       "file_bytes": 272,
       "saved_keys": [
         "a.bias",
         "a.weight"
       ],
       "metadata": {
-        "b.weight": "a.weight",
-        "b.bias": "a.bias"
+        "b.bias": "a.bias",
+        "b.weight": "a.weight"
       },
       "reload_exact": true,
       "forward_equal": true,
@@ -1196,7 +1196,7 @@
       "device": "cpu",
       "warmup": 1,
       "iterations": 5,
-      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
@@ -1418,7 +1418,7 @@
       "device": "cpu",
       "warmup": 1,
       "iterations": 3,
-      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
@@ -1449,33 +1449,33 @@
       "params": 751632384,
       "dtype": "bfloat16",
       "safetensors_seconds": [
-        0.005837046075612307,
-        0.0056105307303369045,
-        0.005667397752404213
+        0.00617216806858778,
+        0.0061241877265274525,
+        0.006133574992418289
       ],
       "pytorch_seconds": [
-        0.399054114241153,
-        0.1701124683022499,
-        0.3121797563508153
+        0.40918401814997196,
+        0.32499302737414837,
+        0.3245143750682473
       ],
       "safetensors_all_seconds": [
-        0.006489117629826069,
-        0.005837046075612307,
-        0.0056105307303369045,
-        0.005667397752404213
+        0.006831713020801544,
+        0.00617216806858778,
+        0.0061241877265274525,
+        0.006133574992418289
       ],
       "pytorch_all_seconds": [
-        0.45055418787524104,
-        0.399054114241153,
-        0.1701124683022499,
-        0.3121797563508153
+        0.5854393960908055,
+        0.40918401814997196,
+        0.32499302737414837,
+        0.3245143750682473
       ],
-      "safetensors_median": 0.005667397752404213,
-      "pytorch_median": 0.3121797563508153,
-      "speedup": 55.083438641373455,
+      "safetensors_median": 0.006133574992418289,
+      "pytorch_median": 0.32499302737414837,
+      "speedup": 52.98590589923042,
       "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
       "tensors_verified": 311,
-      "peak_rss_bytes": 3248218112,
+      "peak_rss_bytes": 3243012096,
       "peak_cuda_allocated_bytes": null,
       "placement": {
         "input": "cpu",
@@ -1528,33 +1528,33 @@
       "params": 751632384,
       "dtype": "bfloat16",
       "safetensors_seconds": [
-        0.37666368018835783,
-        0.3653277666307986,
-        0.36582736670970917
+        0.32187256403267384,
+        0.3280641483142972,
+        0.3295508516021073
       ],
       "pytorch_seconds": [
-        0.3803443070501089,
-        0.3703020182438195,
-        0.33204724499955773
+        0.38838848611339927,
+        0.3477295199409127,
+        0.35895721009001136
       ],
       "safetensors_all_seconds": [
-        1.340860194992274,
-        0.37666368018835783,
-        0.3653277666307986,
-        0.36582736670970917
+        0.7333590532653034,
+        0.32187256403267384,
+        0.3280641483142972,
+        0.3295508516021073
       ],
       "pytorch_all_seconds": [
-        1.3246405622921884,
-        0.3803443070501089,
-        0.3703020182438195,
-        0.33204724499955773
+        0.6838523028418422,
+        0.38838848611339927,
+        0.3477295199409127,
+        0.35895721009001136
       ],
-      "safetensors_median": 0.36582736670970917,
-      "pytorch_median": 0.3703020182438195,
-      "speedup": 1.0122315932084465,
+      "safetensors_median": 0.3280641483142972,
+      "pytorch_median": 0.35895721009001136,
+      "speedup": 1.0941677471752187,
       "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
       "tensors_verified": 311,
-      "peak_rss_bytes": 3555291136,
+      "peak_rss_bytes": 3547508736,
       "peak_cuda_allocated_bytes": 3006558720,
       "placement": {
         "input": "cuda",

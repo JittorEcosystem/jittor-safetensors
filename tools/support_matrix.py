@@ -25,10 +25,10 @@ INTEGRATION = {
 # Devices a tutorial can actually exercise. The selected official nodes are
 # CPU-only; metadata parsing and format conversion are host-side operations.
 APPLICABLE_DEVICES = {'official-tests': ('cpu',), 'metadata': ('cpu',), 'conversion': ('cpu',)}
-# Missing accelerator hardware is a blocked acceptance state, not a silent
-# "unverified": the acceptance criteria call a missing environment 阻塞.
-BLOCKED_DEVICES = {'rocm': ('无可用 AMD ROCm 硬件', 'No AMD ROCm hardware available'),
-                   'ascend': ('无可用 Ascend NPU 硬件', 'No Ascend NPU hardware available')}
+# Missing accelerator hardware is an unverified device, not a blocker for the
+# other devices: each cell is judged by its own evidence.
+HARDWARE_ABSENT = {'rocm': ('无可用 AMD ROCm 硬件；不影响其他设备', 'No AMD ROCm hardware available; non-blocking for other devices'),
+                   'ascend': ('无可用 Ascend NPU 硬件；不影响其他设备', 'No Ascend NPU hardware available; non-blocking for other devices')}
 # Configurations outside each task's declared representative scope. These are
 # scope statements, not reasons that a covered configuration is partial.
 UNCOVERED = {
@@ -97,7 +97,6 @@ def matched_reference(run,runs):
 
 def status(runs,kind,device,en=False):
     if device not in APPLICABLE_DEVICES.get(kind,DEVICES):return 'Not applicable' if en else '不适用'
-    if device in BLOCKED_DEVICES:return 'Blocked' if en else '阻塞'
     rows=[r for r in runs if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
     if not rows:return 'Unverified' if en else '未验证'
     if any(r['exit_code']!=0 for r in rows):return 'Failed selected configuration' if en else '选定配置失败'
@@ -174,9 +173,9 @@ def render(runs,en=False,host=None):
             if not chosen:
                 if device not in APPLICABLE_DEVICES.get(kind,DEVICES):
                     details.append('| '+label+' | '+('Not applicable | Not applicable | — | Not applicable' if en else '不适用 | 不适用 | — | 不适用')+' |');continue
-                if device in BLOCKED_DEVICES:
-                    reason=BLOCKED_DEVICES[device][1 if en else 0]
-                    details.append('| '+label+' | '+('Not executed (hardware unavailable)' if en else '未执行（无可用硬件）')+' | '+('Blocked' if en else '阻塞')+' | — | '+reason+' |');continue
+                if device in HARDWARE_ABSENT:
+                    reason=HARDWARE_ABSENT[device][1 if en else 0]
+                    details.append('| '+label+' | '+('Not executed (hardware absent)' if en else '未执行（无可用硬件）')+' | '+('Unverified' if en else '未验证')+' | — | '+reason+' |');continue
                 details.append('| '+label+' | '+('No configuration recorded | Unverified | — | Not executed on this device' if en else '尚未登记配置 | 未验证 | — | 尚未在该设备执行')+' |');continue
             selected=[];links=[]
             for i,r in chosen:

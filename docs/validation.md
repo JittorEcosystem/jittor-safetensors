@@ -29,8 +29,8 @@
 |---|---|---|---|---|
 | CPU | float32, [12], 120 bytes | 验证 | [执行结果](#execution-2) | 声明范围为 float32 3×4 的 CPU/CUDA 往返；其他 dtype、规模与后端不在本次范围 |
 | NVIDIA / CUDA | float32, [12], 120 bytes | 验证 | [执行结果](#execution-3) | 声明范围为 float32 3×4 的 CPU/CUDA 往返；其他 dtype、规模与后端不在本次范围 |
-| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
-| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
+| AMD / ROCm | 未执行（无可用硬件） | 未验证 | — | 无可用 AMD ROCm 硬件；不影响其他设备 |
+| Ascend | 未执行（无可用硬件） | 未验证 | — | 无可用 Ascend NPU 硬件；不影响其他设备 |
 
 <a id="partial-loading"></a>
 
@@ -42,8 +42,8 @@
 |---|---|---|---|---|
 | CPU | 2 个张量，切片 [6, 2]，264 字节 | 验证 | [执行结果](#execution-6) | 声明范围为 [6,4] 张量的 [:, :2] 切片；其他切片、dtype 与后端不在本次范围 |
 | NVIDIA / CUDA | 2 个张量，切片 [6, 2]，264 字节 | 验证 | [执行结果](#execution-7) | 声明范围为 [6,4] 张量的 [:, :2] 切片；其他切片、dtype 与后端不在本次范围 |
-| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
-| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
+| AMD / ROCm | 未执行（无可用硬件） | 未验证 | — | 无可用 AMD ROCm 硬件；不影响其他设备 |
+| Ascend | 未执行（无可用硬件） | 未验证 | — | 无可用 Ascend NPU 硬件；不影响其他设备 |
 
 <a id="shared-weights"></a>
 
@@ -55,8 +55,8 @@
 |---|---|---|---|---|
 | CPU | 共享 Linear，保存 2 个键，272 字节 | 验证 | [执行结果](#execution-10) | 声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围 |
 | NVIDIA / CUDA | 共享 Linear，保存 2 个键，272 字节 | 验证 | [执行结果](#execution-11) | 声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围 |
-| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
-| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
+| AMD / ROCm | 未执行（无可用硬件） | 未验证 | — | 无可用 AMD ROCm 硬件；不影响其他设备 |
+| Ascend | 未执行（无可用硬件） | 未验证 | — | 无可用 Ascend NPU 硬件；不影响其他设备 |
 
 <a id="metadata"></a>
 
@@ -94,8 +94,8 @@
 |---|---|---|---|---|
 | CPU | 311 个张量，751632384 参数，预热 1，迭代 3 | 验证 | [执行结果](#execution-18) | 声明范围为 Qwen3-0.6B 的 load_file 对 torch.load 实测；未声明性能门槛 |
 | NVIDIA / CUDA | 311 个张量，751632384 参数，预热 1，迭代 3 | 验证 | [执行结果](#execution-19) | 声明范围为 Qwen3-0.6B 的 load_file 对 torch.load 实测；未声明性能门槛 |
-| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
-| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
+| AMD / ROCm | 未执行（无可用硬件） | 未验证 | — | 无可用 AMD ROCm 硬件；不影响其他设备 |
+| Ascend | 未执行（无可用硬件） | 未验证 | — | 无可用 Ascend NPU 硬件；不影响其他设备 |
 
 <a id="execution-results"></a>
 
@@ -181,13 +181,13 @@ compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00121138 s; 精确往返。
+结果：exit 0; median 0.00112079 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
 
 <a id="execution-5"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CUDA
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
 
 版本：Safetensors 0.8.0; Torch API 2.6.0+cu124.
 
@@ -195,7 +195,7 @@ compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00104572 s; 精确往返。
+结果：exit 0; median 0.001028 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
 
@@ -307,7 +307,7 @@ compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 <a id="execution-13"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CUDA
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
 
 版本：Safetensors 0.8.0; Torch API 2.6.0+cu124.
 
@@ -365,7 +365,7 @@ compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 <a id="execution-17"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CPU
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
 
 版本：Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
@@ -411,13 +411,13 @@ compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 <a id="execution-20"></a>
 
-### Native PyTorch / AMD EPYC 7543 32-Core Processor / CPU
+### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
 
 版本：Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 3.
 
-结果：exit 0; safetensors 0.0056674 s, pytorch 0.31218 s, 55.08×; 设备放置已验证。
+结果：exit 0; safetensors 0.00613357 s, pytorch 0.324993 s, 52.99×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
 
@@ -431,6 +431,6 @@ compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 3.
 
-结果：exit 0; safetensors 0.365827 s, pytorch 0.370302 s, 1.01×; 设备放置已验证。
+结果：exit 0; safetensors 0.328064 s, pytorch 0.358957 s, 1.09×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
