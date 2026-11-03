@@ -134,3 +134,26 @@ def test_candidate_install_recipe_matches_core_and_compat_payload_locks():
         assert dependencies[name].split('#')[0].endswith('/'+commit+'.zip'),name
         assert payloads[name]['commit']==commit,name
         assert ('#subdirectory=compat' in dependencies[name])==(name=='jittor-compat')
+
+
+@pytest.mark.parametrize('en',[False,True])
+def test_task_priority_comes_from_names_order_with_unit_tests_first(tmp_path,monkeypatch,en):
+    import support_matrix as module
+    (tmp_path/'support').mkdir();(tmp_path/'upstream').mkdir()
+    lock=json.loads((ROOT/'upstream/lock.json').read_text())
+    (tmp_path/'upstream/lock.json').write_text(json.dumps(lock))
+    names={'extra':{'zh':'优先任务','en':'Priority task'},
+           'roundtrip':{'zh':'序列化','en':'Serialization'},
+           'unit-tests':{'zh':'单测','en':'Unit tests'}}
+    (tmp_path/'support/tasks.json').write_text(json.dumps(names))
+    monkeypatch.setattr(module,'ROOT',tmp_path)
+    monkeypatch.setattr(module,'TASKS',[('unit-tests','official-tests'),('roundtrip','roundtrip'),('extra','roundtrip')])
+    matrix,ledger=module.render([],en)
+    suffix='.en' if en else ''
+    order=['unit-tests','extra','roundtrip']
+    positions=[matrix.index('](validation'+suffix+'.md#'+key+')') for key in order]
+    assert positions==sorted(positions)
+    positions=[ledger.index('<a id="'+key+'"></a>') for key in order]
+    assert positions==sorted(positions)
+    wording='recommended implementation priority' if en else '建议实施优先级'
+    assert wording in matrix and wording in ledger

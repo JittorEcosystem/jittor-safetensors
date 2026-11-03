@@ -2,7 +2,7 @@
 
 [中文](support.md) · [English](support.en.md)
 
-点击芯片状态查看已测配置与结果。
+按建议实施优先级排序，先从上面的任务开始。点击芯片状态查看已测配置与结果。
 
 [验证记录](validation.md) · [验收标准与复现方法](testing.md#acceptance)
 

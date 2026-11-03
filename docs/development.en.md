@@ -9,3 +9,5 @@ Do not add a placeholder adapter: reproduce a gap first and fix general computat
 `support/framework-runtime.json` pins the source-verified installed file inventories of Jittor core and jittor-compat separately. Runtime checks reject added, removed or changed files before and after execution.
 
 After installing the pinned wheels, run `python tools/lock_framework.py --source-repository "$JITTOR_SOURCE" --write`. It reads the exact pinned Git objects, compares every installed runtime file byte-for-byte and regenerates the framework lock. Omit `--write` to verify it.
+
+`support/tasks.json` key order is the single maintained task priority: unit tests first, then core/common workflows, followed by specialized integrations and performance work. Both languages of the support and validation pages follow this order. Place new tasks explicitly during review; do not sort by path, translated title or verification status.

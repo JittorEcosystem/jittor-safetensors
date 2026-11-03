@@ -45,13 +45,15 @@ def render(runs,en=False,host=None):
     if source not in lock['files']:raise ValueError('Official save/load tutorial is not source-locked')
     tutorial=lock['repository']+'/blob/'+lock['commit']+'/'+source
     matrix=['# '+('Feature and hardware support' if en else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
-            'Click a device status to see selected configurations and results.' if en else '点击芯片状态查看已测配置与结果。','',
+            'Tasks are ordered by recommended implementation priority; start from the top. Click a device status to see selected configurations and results.' if en else '按建议实施优先级排序，先从上面的任务开始。点击芯片状态查看已测配置与结果。','',
             f'[Validation records](validation{suffix}.md) · [Acceptance and reproduction](testing{suffix}.md#acceptance)' if en else '[验证记录](validation.md) · [验收标准与复现方法](testing.md#acceptance)','',
             '| '+('Task' if en else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|---|']
     details=['# '+('Validation records' if en else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
-             'Representative configurations and results by task and device.' if en else '按任务和芯片查看代表配置与验证结果。','',
+             'Tasks are ordered by recommended implementation priority; start from the top. Representative configurations and results by task and device.' if en else '按建议实施优先级排序，先从上面的任务开始。按任务和芯片查看代表配置与验证结果。','',
              f'[Testing](testing{suffix}.md) · [Support](support{suffix}.md)','']
-    for ident,kind in TASKS:
+    kinds=dict(TASKS)
+    for ident in ['unit-tests',*(key for key in names if key!='unit-tests')]:
+        kind=kinds[ident]
         title=names[ident]
         if set(title)!={'zh','en'} or any(not isinstance(v,str) or not v.strip() or any(c in v for c in '\n|[]<>') for v in title.values()):raise ValueError('Invalid bilingual task name')
         name=title['en' if en else 'zh'];url=f'testing{suffix}.md' if ident=='unit-tests' else tutorial

@@ -2,7 +2,7 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Representative configurations and results by task and device.
+Tasks are ordered by recommended implementation priority; start from the top. Representative configurations and results by task and device.
 
 [Testing](testing.en.md) · [Support](support.en.md)
 

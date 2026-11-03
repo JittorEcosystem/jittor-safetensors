@@ -2,7 +2,7 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Click a device status to see selected configurations and results.
+Tasks are ordered by recommended implementation priority; start from the top. Click a device status to see selected configurations and results.
 
 [Validation records](validation.en.md) · [Acceptance and reproduction](testing.en.md#acceptance)
 

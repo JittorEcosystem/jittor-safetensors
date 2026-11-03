@@ -2,7 +2,7 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-按任务和芯片查看代表配置与验证结果。
+按建议实施优先级排序，先从上面的任务开始。按任务和芯片查看代表配置与验证结果。
 
 [Testing](testing.md) · [Support](support.md)
 

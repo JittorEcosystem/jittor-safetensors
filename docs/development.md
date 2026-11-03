@@ -9,3 +9,5 @@ support/results.json 保留实际执行记录；用 `python tools/support_matrix
 `support/framework-runtime.json` 分别锁定 Jittor 核心与 jittor-compat 经源码逐字节核对的安装文件清单；执行前后拒绝新增、丢失或变更文件。
 
 安装固定 wheel 后运行 `python tools/lock_framework.py --source-repository "$JITTOR_SOURCE" --write`；工具读取固定提交的 Git 原件，逐字节比较每个已安装运行时文件后生成锁。去掉 `--write` 可仅校验。
+
+`support/tasks.json` 的键顺序是唯一维护的任务优先级：单测第一，随后是核心常用链路，再到专项集成和性能任务。两种语言的支持表与验证页遵循同一顺序。新增任务需在审查时明确排位，不按路径、译名或验证状态排序。
