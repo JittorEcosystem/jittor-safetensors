@@ -23,6 +23,24 @@ PENDING_COMPAT = {
     'commit': '743419bd64027b9b1c3873194327d5749f6e0347',
     'tasks': {'shared-weights'},
 }
+# Devices a tutorial can actually exercise. Metadata parsing and format
+# conversion are host-side file operations; the workflows reject other devices.
+APPLICABLE_DEVICES = {'metadata': ('cpu',), 'conversion': ('cpu',)}
+# Precise residue per task. "Other configurations" alone hid why a gap exists.
+UNCOVERED = {
+    'unit-tests': ('其余官方测试、分布式/多进程节点；未选该设备的官方节点',
+                   'Remaining official tests, distributed/multi-process nodes; official nodes not selected on this device'),
+    'roundtrip': ('其他 dtype、规模与后端配置', 'Other dtypes, sizes and backend configurations'),
+    'partial-loading': ('其他切片、dtype 与后端配置', 'Other slices, dtypes and backend configurations'),
+    'shared-weights': ('依赖 Jittor/jittor#18068（未合并）；其他模型结构与后端',
+                       'Depends on Jittor/jittor#18068 (unmerged); other model structures and backends'),
+    'metadata': ('其他检查点与元数据变体；非 CPU 设备不适用（主机侧解析）',
+                 'Other checkpoints and metadata variants; non-CPU devices are not applicable (host-side parsing)'),
+    'conversion': ('其他检查点与源格式；非 CPU 设备不适用（主机侧转换）',
+                   'Other checkpoints and source formats; non-CPU devices are not applicable (host-side conversion)'),
+    'loading-benchmark': ('其他规模与后端的性能门槛（仅记录实测，未声明目标）',
+                          'Performance thresholds for other sizes and backends (measurements recorded, no target declared)'),
+}
 EVIDENCE_KEYS = {
     'roundtrip': ['shape','dtype','seed','payload_sha256','payload_bytes','median_seconds','placement'],
     'partial-loading': ['keys','slice_name','slice_shape','slice_sha256','full_shape','tensor_sha256','file_sha256','file_bytes','exact','placement'],
@@ -72,6 +90,7 @@ def matched_reference(run,runs):
     return any(ref['backend']=='torch' and ref['device']==run['device'] and ref['kind']==run['kind'] and ref['exit_code']==0 and all(run.get(key)==ref.get(key) for key in keys) for ref in runs)
 
 def status(runs,kind,device,en=False):
+    if device not in APPLICABLE_DEVICES.get(kind,DEVICES):return 'Not applicable' if en else '不适用'
     rows=[r for r in runs if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
     if not rows:return 'Unverified' if en else '未验证'
     if any(r['exit_code']!=0 for r in rows):return 'Failed selected configuration' if en else '选定配置失败'
@@ -143,12 +162,14 @@ def render(runs,en=False,host=None):
         for device,label in zip(DEVICES,DEVICE_NAMES):
             chosen=[(i,r) for i,r in enumerate(runs) if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
             if not chosen:
-                details.append('| '+label+' | '+('No configuration recorded | Unverified | — | Unverified' if en else '尚未登记配置 | 未验证 | — | 未验证')+' |');continue
+                if device not in APPLICABLE_DEVICES.get(kind,DEVICES):
+                    details.append('| '+label+' | '+('Not applicable | Not applicable | — | Not applicable' if en else '不适用 | 不适用 | — | 不适用')+' |');continue
+                details.append('| '+label+' | '+('No configuration recorded | Unverified | — | Not executed on this device' if en else '尚未登记配置 | 未验证 | — | 尚未在该设备执行')+' |');continue
             selected=[];links=[]
             for i,r in chosen:
                 selected.append(scope(r,en))
                 links.append(f"[{'Execution result' if en else '执行结果'}](#execution-{i})")
-            details.append('| '+label+' | '+'; '.join(selected)+' | '+status(runs,kind,device,en)+' | '+'<br>'.join(links)+' | '+('Other configurations' if en else '其他配置')+' |')
+            details.append('| '+label+' | '+'; '.join(selected)+' | '+status(runs,kind,device,en)+' | '+'<br>'.join(links)+' | '+UNCOVERED[ident][1 if en else 0]+' |')
         details.append('')
         if ident in PENDING_COMPAT['tasks']:
             details += [('> Requires the jittor-compat fix from ' if en else '> 依赖 ')+f"[Jittor/jittor#{PENDING_COMPAT['number']}]({PENDING_COMPAT['url']})"+(' (assumed to merge); pinned to `743419b` until then.' if en else ' 的 jittor-compat 修复（假定合并）；在此之前固定到 `743419b`。'),'']
