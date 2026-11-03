@@ -230,6 +230,18 @@ def test_evidence_merge_replaces_one_selected_configuration():
     assert merged[1] is old[1]
 
 
+def test_validation_names_the_pending_compat_fix():
+    import support_matrix as module
+    run=dict(kind='shared-weights',backend='jittor',device='cpu',exit_code=0,hardware='cpu',
+             versions={'safetensors':'0.8.0','torch':'2.0.2'},placement={'input':'cpu','output':'cpu'},
+             framework_commit='f'*40,compat_commit=module.PENDING_COMPAT['commit'],
+             **KIND_FIELDS['shared-weights'])
+    for en,phrase in ((False,'固定到'),(True,'pinned to')):
+        _,details=module.render([run],en)
+        assert f"Jittor/jittor#{module.PENDING_COMPAT['number']}" in details
+        assert phrase in details
+
+
 @pytest.mark.parametrize('path',sorted((ROOT/'examples').glob('*/run.py')),ids=lambda p:p.parent.name)
 def test_example_workflow_accepts_the_runner_arguments(path):
     import importlib.util,inspect

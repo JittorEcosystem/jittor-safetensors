@@ -56,6 +56,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
+> Requires the jittor-compat fix from [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+
 <a id="metadata"></a>
 
 ## Remote weight metadata inspection
@@ -109,6 +111,8 @@ Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+
 Selected nodes:
 
 - `tests/test_pt_comparison.py::TorchTestCase::test_serialization`
@@ -143,6 +147,8 @@ Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+
 Selected configuration: float32, [12], 120 bytes.
 
 Result: exit 0; median 0.00085659 s; exact roundtrip.
@@ -168,6 +174,8 @@ Evidence: fixed upstream payload checked before and after execution; independent
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -195,6 +203,8 @@ Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
 Result: exit 0; saved ['a.bias', 'a.weight']; alias restored and forward outputs equal.
@@ -220,6 +230,8 @@ Evidence: fixed upstream payload checked before and after execution; independent
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
 
 Selected configuration: 311 tensors, 35552-byte header.
 
@@ -247,6 +259,8 @@ Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+
 Selected configuration: 311 tensors, 751632384 params, 3006562554→1503300296 bytes.
 
 Result: exit 0; acbd73f9a4ad2c87…; converted values exact.
@@ -272,6 +286,8 @@ Evidence: fixed upstream payload checked before and after execution; independent
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
 Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+
+Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
 
 Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
 

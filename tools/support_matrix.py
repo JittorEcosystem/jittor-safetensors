@@ -15,6 +15,14 @@ TASKS = [('unit-tests', 'official-tests'), ('roundtrip', 'roundtrip')] + [
     (key, key) for key in TASK_SOURCES if key != 'roundtrip']
 DEVICE_NAMES=['CPU','NVIDIA / CUDA','AMD / ROCm','Ascend']
 DEVICES=['cpu','cuda','rocm','ascend']
+# The pinned compat candidate is the head of an open Jittor PR. Generated pages
+# say so instead of implying the fix is already part of a release.
+PENDING_COMPAT = {
+    'url': 'https://github.com/Jittor/jittor/pull/18068',
+    'number': 18068,
+    'commit': '743419bd64027b9b1c3873194327d5749f6e0347',
+    'tasks': {'shared-weights'},
+}
 EVIDENCE_KEYS = {
     'roundtrip': ['shape','dtype','seed','payload_sha256','payload_bytes','median_seconds','placement'],
     'partial-loading': ['keys','slice_name','slice_shape','slice_sha256','full_shape','tensor_sha256','file_sha256','file_bytes','exact','placement'],
@@ -142,6 +150,8 @@ def render(runs,en=False,host=None):
                 links.append(f"[{'Execution result' if en else '执行结果'}](#execution-{i})")
             details.append('| '+label+' | '+'; '.join(selected)+' | '+status(runs,kind,device,en)+' | '+'<br>'.join(links)+' | '+('Other configurations' if en else '其他配置')+' |')
         details.append('')
+        if ident in PENDING_COMPAT['tasks']:
+            details += [('> Requires the jittor-compat fix from ' if en else '> 依赖 ')+f"[Jittor/jittor#{PENDING_COMPAT['number']}]({PENDING_COMPAT['url']})"+(' (assumed to merge); pinned to `743419b` until then.' if en else ' 的 jittor-compat 修复（假定合并）；在此之前固定到 `743419b`。'),'']
     details += ['<a id="execution-results"></a>','','## '+('Execution summary' if en else '执行摘要'),'']
     if host:details += [('Host tooling: ' if en else '维护工具检查：')+str(host['passed'])+(' passed.' if en else ' 项通过。'),'']
     for i,r in enumerate(runs):
@@ -149,6 +159,8 @@ def render(runs,en=False,host=None):
         details += [f'<a id="execution-{i}"></a>','',f'### {backend} / {r["hardware"]} / {r["device"].upper()}','',
                     ('Versions: ' if en else '版本：')+f"Safetensors {r['versions']['safetensors']}; Torch API {r['versions']['torch']}.",'']
         if r['backend']=='jittor':details += [('Sources: ' if en else '源码：')+f"Jittor `{r['framework_commit']}`; jittor-compat `{r['compat_commit']}`.",'']
+        if r['backend']=='jittor' and r.get('compat_commit')==PENDING_COMPAT['commit']:
+            details += [('Compat source: pending ' if en else 'compat 来源：待合并的 ')+f"[Jittor/jittor#{PENDING_COMPAT['number']}]({PENDING_COMPAT['url']})"+(' (assumed to merge); pinned to `743419b` until then.' if en else '（假定合并）；在此之前固定为 `743419b`。'),'']
         if r.get('device_name'):details += [('Device: ' if en else '设备：')+str(r['device_name'])+'.','']
         if r['kind']=='official-tests':
             details += [('Selected nodes:' if en else '选定节点：'),'']+['- `'+n+'`' for n in r['nodes']]+['',('Result: ' if en else '结果：')+str(len(r['passed_nodes']))+(' passed; exit code ' if en else ' 项通过；退出码 ')+str(r['exit_code'])+'.','']
@@ -161,7 +173,7 @@ def render(runs,en=False,host=None):
     return '\n'.join(matrix).rstrip()+'\n','\n'.join(details).rstrip()+'\n'
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--write',action='store_true');a=p.parse_args();lock,_=check();results=json.loads((ROOT/'support/results.json').read_text());runs=results['runs']
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--write','--update',dest='write',action='store_true');a=p.parse_args();lock,_=check();results=json.loads((ROOT/'support/results.json').read_text());runs=results['runs']
     for r in runs:validate(r,lock)
     for en in [False,True]:
         for name,text in zip(['support','validation'],render(runs,en,results.get('host'))):
