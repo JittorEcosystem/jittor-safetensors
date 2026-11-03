@@ -56,6 +56,8 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
+> 依赖 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) 的 jittor-compat 修复（假定合并）；在此之前固定到 `743419b`。
+
 <a id="metadata"></a>
 
 ## 远程权重元数据读取
@@ -109,6 +111,8 @@
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+
 选定节点：
 
 - `tests/test_pt_comparison.py::TorchTestCase::test_serialization`
@@ -143,6 +147,8 @@
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+
 选定配置：float32, [12], 120 bytes.
 
 结果：exit 0; median 0.00085659 s; 精确往返。
@@ -168,6 +174,8 @@
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
 
 选定配置：2 个张量，切片 [6, 2]，264 字节.
 
@@ -195,6 +203,8 @@
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+
 选定配置：共享 Linear，保存 2 个键，272 字节.
 
 结果：exit 0; saved ['a.bias', 'a.weight']; alias 恢复且前向输出一致。
@@ -220,6 +230,8 @@
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
 
 选定配置：311 个张量，头部 35552 字节.
 
@@ -247,6 +259,8 @@
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
 
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+
 选定配置：311 个张量，751632384 参数，3006562554→1503300296 字节.
 
 结果：exit 0; acbd73f9a4ad2c87…; 转换后的值精确一致。
@@ -272,6 +286,8 @@
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
 源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+
+compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 3.
 
