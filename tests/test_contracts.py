@@ -120,3 +120,17 @@ def test_task_names_require_complete_bilingual_mapping(tmp_path,monkeypatch):
     (tmp_path/'support/tasks.json').write_text('{}')
     monkeypatch.setattr(module,'ROOT',tmp_path)
     with pytest.raises(ValueError,match='Task names'):module.render([])
+
+
+def test_candidate_install_recipe_matches_core_and_compat_payload_locks():
+    import re
+    recipe=(ROOT/'pyproject.toml').read_text()
+    dependencies=dict(re.findall(r'"(jittor(?:-compat)?) @ ([^"]+)"',recipe))
+    config=json.loads((ROOT/'compatibility.json').read_text())['framework']
+    payloads=json.loads((ROOT/'support/framework-runtime.json').read_text())
+    expected={'jittor':config['commit'],'jittor-compat':config['compat_commit']}
+    assert set(dependencies)==set(expected)
+    for name,commit in expected.items():
+        assert dependencies[name].split('#')[0].endswith('/'+commit+'.zip'),name
+        assert payloads[name]['commit']==commit,name
+        assert ('#subdirectory=compat' in dependencies[name])==(name=='jittor-compat')
