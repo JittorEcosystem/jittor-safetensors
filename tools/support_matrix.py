@@ -15,10 +15,29 @@ TASKS = [('unit-tests', 'official-tests'), ('roundtrip', 'roundtrip')] + [
     (key, key) for key in TASK_SOURCES if key != 'roundtrip']
 DEVICE_NAMES=['CPU','NVIDIA / CUDA','AMD / ROCm','Ascend']
 DEVICES=['cpu','cuda','rocm','ascend']
+EVIDENCE_KEYS = {
+    'roundtrip': ['shape','dtype','seed','payload_sha256','payload_bytes','median_seconds','placement'],
+    'partial-loading': ['keys','slice_name','slice_shape','slice_sha256','full_shape','tensor_sha256','file_sha256','file_bytes','exact','placement'],
+    'shared-weights': ['saved_keys','metadata','reload_exact','forward_equal','storage_shared','file_sha256','file_bytes','placement'],
+    'metadata': ['header_sha256','header_bytes','tensor_count','dtype_counts','params','metadata','model_sha256','model_bytes','requests','fetched_bytes','local_matches','placement'],
+    'conversion': ['tensor_count','params','values_sha256','converted_values_sha256','exact','model_sha256','model_bytes','bin_bytes','output_bytes','placement'],
+    'loading-benchmark': ['tensor_count','params','dtype','safetensors_median','pytorch_median','safetensors_seconds','pytorch_seconds','tensors_verified','model_sha256','model_bytes','placement'],
+}
+# A selected configuration only counts when the independent native run agrees on
+# every correctness field; timings are recorded but never claimed equivalent.
+MATCH_KEYS = {
+    'roundtrip': ['shape','dtype','seed','payload_sha256','payload_bytes'],
+    'partial-loading': ['keys','slice_name','slice_shape','slice_sha256','full_shape','tensor_sha256','file_sha256','file_bytes','exact'],
+    'shared-weights': ['saved_keys','metadata','reload_exact','forward_equal','storage_shared'],
+    'metadata': ['model_sha256','header_sha256','header_bytes','tensor_count','dtype_counts','params','metadata','local_matches'],
+    'conversion': ['model_sha256','tensor_count','params','values_sha256','converted_values_sha256','exact'],
+    'loading-benchmark': ['model_sha256','tensor_count','params','dtype','tensors_verified','placement'],
+}
+CORRECTNESS = {'reload_exact':True,'forward_equal':True,'storage_shared':True,'local_matches':True,'exact':True}
 def validate(record,lock):
     if record['upstream_commit']!=lock['commit'] or record.get('upstream_files_sha256')!=lock['wheel']['files']:raise ValueError('evidence source mismatch')
     if record.get('versions',{}).get('safetensors')!=lock['version']:raise ValueError('evidence upstream version mismatch')
-    if record['device']!='cpu' or record['backend'] not in ('jittor','torch'):raise ValueError('unadmitted execution recipe')
+    if record['device'] not in ('cpu','cuda') or record['backend'] not in ('jittor','torch'):raise ValueError('unadmitted execution recipe')
     if record['backend']=='jittor':
         if record.get('framework_payload_sha256')!=framework_identity.expected_digests():raise ValueError('framework runtime payload differs')
         config=json.loads((ROOT/'compatibility.json').read_text())
@@ -31,19 +50,50 @@ def validate(record,lock):
             if 'bindings/python/'+node.split('::')[0] not in lock['files']:raise ValueError('unlocked test evidence')
         if record['exit_code']==0 and not record['passed_nodes']:raise ValueError('no actual passing call')
         if any(not any(node==selector or node.startswith(selector+'::') or node.startswith(selector+'[') for selector in record['nodes']) for node in record.get('collected',[])):raise ValueError('collected nodes exceed selection')
-    if record['kind']=='roundtrip' and record['exit_code']==0:
-        if record.get('placement')!={'input':'cpu','output':'cpu'} or not record.get('payload_sha256'):raise ValueError('roundtrip placement/correctness absent')
+        return
+    if record['kind'] not in EVIDENCE_KEYS:raise ValueError('unadmitted evidence kind')
+    if record['exit_code']!=0:return
+    missing=[key for key in EVIDENCE_KEYS[record['kind']] if key not in record]
+    if missing:raise ValueError('evidence fields absent: '+','.join(missing))
+    if record['placement'].get('output')!=record['device']:raise ValueError('evidence placement differs from device')
+    for key,expected in CORRECTNESS.items():
+        if key in record and record[key] is not expected:raise ValueError('failed correctness assertion: '+key)
+
+def matched_reference(run,runs):
+    keys=MATCH_KEYS[run['kind']]
+    return any(ref['backend']=='torch' and ref['device']==run['device'] and ref['kind']==run['kind'] and ref['exit_code']==0 and all(run.get(key)==ref.get(key) for key in keys) for ref in runs)
 
 def status(runs,kind,device,en=False):
     rows=[r for r in runs if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
     if not rows:return 'Unverified' if en else '未验证'
     if any(r['exit_code']!=0 for r in rows):return 'Failed selected configuration' if en else '选定配置失败'
-    # Only a matched native roundtrip establishes bounded value equivalence.
     for r in rows:
-        refs=[q for q in runs if q['backend']=='torch' and q['device']==device and q['kind']==kind and q['exit_code']==0]
-        if kind=='roundtrip' and any(all(r.get(k)==q.get(k) for k in ['shape','dtype','seed','payload_sha256','payload_bytes']) for q in refs):return 'Partially verified' if en else '部分验证'
-        if kind=='official-tests' and r['passed_nodes'] and sorted(r['passed_nodes'])==sorted(r['collected']) and any(r['nodes']==q['nodes'] and r['passed_nodes']==q['passed_nodes'] for q in refs):return 'Partially verified' if en else '部分验证'
+        if kind=='official-tests':
+            refs=[q for q in runs if q['backend']=='torch' and q['device']==device and q['kind']==kind and q['exit_code']==0]
+            if r['passed_nodes'] and sorted(r['passed_nodes'])==sorted(r['collected']) and any(r['nodes']==q['nodes'] and r['passed_nodes']==q['passed_nodes'] for q in refs):return 'Partially verified' if en else '部分验证'
+        elif matched_reference(r,runs):return 'Partially verified' if en else '部分验证'
     return 'Unverified' if en else '未验证'
+
+def scope(r,en):
+    kind=r['kind']
+    if kind=='official-tests':return str(len(r.get('passed_nodes',[])))+(' selected nodes' if en else ' 个选定节点')
+    if kind=='roundtrip':return f"{r['dtype']}, {r['shape']}, {r['payload_bytes']} bytes"
+    if kind=='partial-loading':return (f"{len(r['keys'])} tensors, slice {r['slice_shape']}, {r['file_bytes']} bytes" if en else f"{len(r['keys'])} 个张量，切片 {r['slice_shape']}，{r['file_bytes']} 字节")
+    if kind=='shared-weights':return (f"tied Linear, {len(r['saved_keys'])} saved keys, {r['file_bytes']} bytes" if en else f"共享 Linear，保存 {len(r['saved_keys'])} 个键，{r['file_bytes']} 字节")
+    if kind=='metadata':return (f"{r['tensor_count']} tensors, {r['header_bytes']}-byte header" if en else f"{r['tensor_count']} 个张量，头部 {r['header_bytes']} 字节")
+    if kind=='conversion':return (f"{r['tensor_count']} tensors, {r['params']} params, {r['bin_bytes']}→{r['output_bytes']} bytes" if en else f"{r['tensor_count']} 个张量，{r['params']} 参数，{r['bin_bytes']}→{r['output_bytes']} 字节")
+    if kind=='loading-benchmark':return (f"{r['tensor_count']} tensors, {r['params']} params, warmup {r['warmup']}, iterations {r['iterations']}" if en else f"{r['tensor_count']} 个张量，{r['params']} 参数，预热 {r['warmup']}，迭代 {r['iterations']}")
+
+def result_text(r,en):
+    if r['exit_code']!=0:return ('error: ' if en else '失败：')+str(r.get('error','failed'))
+    kind=r['kind']
+    if kind=='roundtrip':return f"exit 0; median {r['median_seconds']:.6g} s; " + ('exact roundtrip.' if en else '精确往返。')
+    if kind=='partial-loading':return f"exit 0; slice {r['slice_shape']} " + ('matches the full tensor; exact.' if en else '与完整张量一致；精确。')
+    if kind=='shared-weights':return f"exit 0; saved {r['saved_keys']}; alias " + ('restored and forward outputs equal.' if en else '恢复且前向输出一致。')
+    if kind=='metadata':return f"exit 0; {r['requests']} range requests, {r['fetched_bytes']} bytes fetched; " + ('header matches the local file.' if en else '头部与本地文件一致。')
+    if kind=='conversion':return f"exit 0; {r['values_sha256'][:16]}…; " + ('converted values exact.' if en else '转换后的值精确一致。')
+    if kind=='loading-benchmark':return f"exit 0; safetensors {r['safetensors_median']:.6g} s, pytorch {r['pytorch_median']:.6g} s, {r['speedup']:.2f}×; " + ('placement verified.' if en else '设备放置已验证。')
+    return f"exit 0; {r.get('summary','recorded')}."
 
 def render(runs,en=False,host=None):
     suffix='.en' if en else ''
@@ -55,7 +105,6 @@ def render(runs,en=False,host=None):
     for path in TASK_SOURCES.values():
         if path.split('#')[0] not in lock['files']:
             raise ValueError('Task tutorial is not source-locked: ' + path)
-    tutorial=lock['repository']+'/blob/'+lock['commit']+'/'+source
     matrix=['# '+('Feature and hardware support' if en else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
             'Tasks are ordered by recommended implementation priority; start from the top. Click a device status to see selected configurations and results.' if en else '按建议实施优先级排序，先从上面的任务开始。点击芯片状态查看已测配置与结果。','',
             f'[Validation records](validation{suffix}.md) · [Acceptance and reproduction](testing{suffix}.md#acceptance)' if en else '[验证记录](validation.md) · [验收标准与复现方法](testing.md#acceptance)','',
@@ -89,7 +138,7 @@ def render(runs,en=False,host=None):
                 details.append('| '+label+' | '+('No configuration recorded | Unverified | — | Unverified' if en else '尚未登记配置 | 未验证 | — | 未验证')+' |');continue
             selected=[];links=[]
             for i,r in chosen:
-                selected.append((str(len(r['passed_nodes']))+(' selected nodes' if en else ' 个选定节点')) if kind=='official-tests' else f"{r['dtype']}, {r['shape']}, {r['payload_bytes']} bytes")
+                selected.append(scope(r,en))
                 links.append(f"[{'Execution result' if en else '执行结果'}](#execution-{i})")
             details.append('| '+label+' | '+'; '.join(selected)+' | '+status(runs,kind,device,en)+' | '+'<br>'.join(links)+' | '+('Other configurations' if en else '其他配置')+' |')
         details.append('')
@@ -100,13 +149,14 @@ def render(runs,en=False,host=None):
         details += [f'<a id="execution-{i}"></a>','',f'### {backend} / {r["hardware"]} / {r["device"].upper()}','',
                     ('Versions: ' if en else '版本：')+f"Safetensors {r['versions']['safetensors']}; Torch API {r['versions']['torch']}.",'']
         if r['backend']=='jittor':details += [('Sources: ' if en else '源码：')+f"Jittor `{r['framework_commit']}`; jittor-compat `{r['compat_commit']}`.",'']
+        if r.get('device_name'):details += [('Device: ' if en else '设备：')+str(r['device_name'])+'.','']
         if r['kind']=='official-tests':
             details += [('Selected nodes:' if en else '选定节点：'),'']+['- `'+n+'`' for n in r['nodes']]+['',('Result: ' if en else '结果：')+str(len(r['passed_nodes']))+(' passed; exit code ' if en else ' 项通过；退出码 ')+str(r['exit_code'])+'.','']
             for report in r['reports']:
                 if report['outcome']!='passed':details += [f'- `{report["nodeid"]}`: {report["when"]} {report["outcome"]}.']
         else:
-            details += [('Selected configuration: ' if en else '选定配置：')+f"{r['dtype']}, {r['shape']}, seed {r['seed']}, warmup {r['warmup']}, iterations {r['iterations']}.",'',
-                        ('Result: ' if en else '结果：')+f"exit {r['exit_code']}; "+(f"median {r['median_seconds']:.6g} s; exact roundtrip." if r['exit_code']==0 else r.get('error','failed')),'']
+            details += [('Selected configuration: ' if en else '选定配置：')+scope(r,en)+'.','',
+                        ('Result: ' if en else '结果：')+result_text(r,en),'']
         details += [('Evidence: fixed upstream payload checked before and after execution; '+('zero Jittor fallback.' if r['backend']=='jittor' else 'independent native Torch runtime.') if en else '证据：执行前后校验固定上游完整文件；'+('Jittor fallback 无增加。' if r['backend']=='jittor' else '独立原生 Torch 环境。')),'']
     return '\n'.join(matrix).rstrip()+'\n','\n'.join(details).rstrip()+'\n'
 

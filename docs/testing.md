@@ -4,6 +4,19 @@
 
 工具校验官方源码及安装 wheel 完整文件，复制原文 tests 与 data 到外部临时目录，隔离插件配置，记录每节点 setup/call/teardown。全部 skip/xfail 不能视为通过。原始记录不可覆盖。
 
+<a id="workflows"></a>
+## 教程工作流
+
+独立教程由 `examples/<task>/run.py` 实现，并由 `tools/run_workflow.py` 在真实设备执行，复用源码/wheel 校验、框架字节锁与 fallback 计数：
+
+```bash
+python tools/run_workflow.py --task roundtrip --backend jittor --warmup 0 --iterations 1 --evidence "$STATE/roundtrip-file.json"
+```
+
+原生对照在独立环境改用 `--backend torch`，不得继承 shim。文件级示例调用官方 `save_file`/`load_file`，记录文件字节哈希、设备放置与实测耗时；后续任务沿用同一入口，模型任务追加 `--model`。
+
+原始记录写入状态目录后，用 `python tools/collect_evidence.py --write <证据文件...>` 校验并登记到 `support/results.json`，再运行 `python tools/support_matrix.py --write` 生成支持与验证页面。同一任务、后端与设备的新记录替换旧行；`--device cuda` 的记录只有在相同设备的独立原生对照一致时才计为部分验证。
+
 <a id="acceptance"></a>
 ## 验收标准
 

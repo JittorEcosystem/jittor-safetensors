@@ -10,7 +10,7 @@ Pinned Safetensors integration and acceptance for Jittor compat. Keep the offici
 | --- | --- |
 | Safetensors | 0.8.0 / `a406ca3` |
 | Jittor core | 2.0.2 / `0a23c24` |
-| jittor-compat | 2.0.2 / `f175b12` |
+| jittor-compat | 2.0.2 / `743419b` (upstream PR pending) |
 | Python | 3.10+; current runner admits the official Linux x86_64 wheel |
 
 See [support](docs/support.en.md) for devices and selected configurations. No private adapter is required; general compatibility fixes belong in the core repository.
