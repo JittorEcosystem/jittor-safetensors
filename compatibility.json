@@ -9,7 +9,7 @@
   "framework": {
     "version": "2.0.2",
     "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-    "compat_commit": "f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0"
+    "compat_commit": "743419bd64027b9b1c3873194327d5749f6e0347"
   },
   "adapter_required": false
 }

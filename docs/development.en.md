@@ -2,7 +2,7 @@
 
 Original sources live in upstream/snapshot; lock.json pins the complete selected source and official wheel, and catalog.json is derived from the snapshot. Updating a version requires a release SHA, original sources/licenses, `python tools/upstream_inventory.py --update` and diff review. Source changes invalidate prior results.
 
-support/results.json retains actual execution records. Run `python tools/support_matrix.py --write` to generate both languages of support and validation pages. Do not edit generated statuses. Before committing run host tests, both consistency checks and `python -m build`.
+support/results.json retains actual execution records. `python tools/collect_evidence.py --write --host-passed <N> <raw evidence files>` validates each raw record against the lock, replaces the row for the same task, backend and device, and records the passing host-test count. Run `python tools/support_matrix.py --write` to generate both languages of support and validation pages. Do not edit generated statuses. Before committing run host tests, both consistency checks and `python -m build`.
 
 Do not add a placeholder adapter: reproduce a gap first and fix general computation/Torch semantics in the Jittor core repository.
 

@@ -101,15 +101,59 @@ def test_framework_payload_changes_are_detected(tmp_path,mutation,monkeypatch):
 
 
 def test_measured_subset_uses_partial_status_and_source_link():
+    import support_matrix as module
     runs=json.loads((ROOT/'support/results.json').read_text())['runs']
     matrix,details=render(runs)
-    assert matrix.count('[部分验证]')==2
-    assert '3 个选定节点' in matrix
+    expected=sum(1 for ident,kind in module.TASKS for device in module.DEVICES if module.status(runs,kind,device)=='部分验证')
+    assert matrix.count('[部分验证]')==expected
+    selected=max(len(set(run['nodes'])) for run in runs if run['kind']=='official-tests' and run['backend']=='jittor' and run['device']=='cpu')
+    assert f'{selected} 个选定节点' in matrix
     assert '/docs/source/index.mdx#usage)' in matrix
     assert details.index('## 单测')<details.index('## 执行摘要')
     assert all(f'id="execution-{i}"' in details for i in range(len(runs)))
     for run in runs:
         for node in run.get('nodes',[]):assert node in details
+
+
+KIND_FIELDS={
+    'roundtrip':dict(shape=[12],dtype='float32',seed=0,payload_sha256='a',payload_bytes=16,median_seconds=0.1),
+    'partial-loading':dict(keys=['a'],slice_name='a',slice_shape=[2],slice_sha256='s',full_shape=[4],tensor_sha256='t',file_sha256='f',file_bytes=10,exact=True),
+    'shared-weights':dict(saved_keys=['a.weight'],metadata={'b.weight':'a.weight'},reload_exact=True,forward_equal=True,storage_shared=True,file_sha256='f',file_bytes=10),
+    'metadata':dict(header_sha256='h',header_bytes=10,tensor_count=1,dtype_counts={'F32':1},params=1,metadata={'format':'pt'},model_sha256='m',model_bytes=10,requests=2,fetched_bytes=10,local_matches=True),
+    'conversion':dict(tensor_count=1,params=1,values_sha256='v',converted_values_sha256='v',exact=True,model_sha256='m',model_bytes=10,bin_bytes=10,output_bytes=10),
+    'loading-benchmark':dict(tensor_count=1,params=1,dtype='float32',warmup=1,iterations=1,safetensors_median=0.1,pytorch_median=0.2,speedup=2.0,safetensors_seconds=[0.1],pytorch_seconds=[0.2],tensors_verified=1,model_sha256='m',model_bytes=10),
+}
+
+
+@pytest.mark.parametrize('kind',sorted(KIND_FIELDS))
+def test_workflow_needs_a_matching_native_reference(kind):
+    import support_matrix as module
+    fields=KIND_FIELDS[kind]
+    jittor=dict(kind=kind,backend='jittor',device='cpu',exit_code=0,placement={'input':'cpu','output':'cpu'},**fields)
+    native=dict(kind=kind,backend='torch',device='cpu',exit_code=0,placement={'input':'cpu','output':'cpu'},**fields)
+    assert status([jittor,native],kind,'cpu')=='部分验证'
+    assert status([jittor],kind,'cpu')=='未验证'
+    mismatched=dict(native);mismatched[module.MATCH_KEYS[kind][0]]='different'
+    assert status([jittor,mismatched],kind,'cpu')=='未验证'
+
+
+def test_workflow_evidence_must_place_output_on_recorded_device():
+    lock,_=upstream.check()
+    record=dict(kind='partial-loading',backend='torch',device='cpu',exit_code=0,
+                placement={'input':'cpu','output':'cuda'},upstream_commit=lock['commit'],
+                upstream_files_sha256=lock['wheel']['files'],versions={'safetensors':lock['version']},
+                **KIND_FIELDS['partial-loading'])
+    with pytest.raises(ValueError,match='placement'):validate(record,lock)
+
+
+def test_workflow_scope_is_rendered_for_every_tutorial():
+    for kind in sorted(KIND_FIELDS):
+        run=dict(kind=kind,backend='torch',device='cpu',exit_code=0,hardware='cpu',
+                 versions={'safetensors':'0.8.0','torch':'2.0.2'},
+                 placement={'input':'cpu','output':'cpu'},**KIND_FIELDS[kind])
+        matrix,details=render([run],False)
+        assert f'<a id="execution-0"></a>' in details
+        assert 'exit 0' in details
 
 
 def test_task_names_require_complete_bilingual_mapping(tmp_path,monkeypatch):
@@ -172,3 +216,27 @@ def test_independent_tutorial_tasks_do_not_inherit_roundtrip_evidence():
     lock = json.loads((ROOT / 'upstream/lock.json').read_text())
     for source in module.TASK_SOURCES.values():
         assert source.split('#')[0] in lock['files']
+
+
+def test_evidence_merge_replaces_one_selected_configuration():
+    from collect_evidence import merge
+    old=[dict(kind='roundtrip',backend='jittor',device='cpu',shape=[1]),
+         dict(kind='roundtrip',backend='torch',device='cpu',shape=[1])]
+    new=[dict(kind='shared-weights',backend='jittor',device='cuda',shape=[3]),
+         dict(kind='roundtrip',backend='jittor',device='cpu',shape=[2])]
+    merged=merge(old,new)
+    assert [run['shape'] for run in merged]==[[2],[1],[3]]
+    assert merged[0] is new[1] and merged[2] is new[0]
+    assert merged[1] is old[1]
+
+
+@pytest.mark.parametrize('path',sorted((ROOT/'examples').glob('*/run.py')),ids=lambda p:p.parent.name)
+def test_example_workflow_accepts_the_runner_arguments(path):
+    import importlib.util,inspect
+    spec=importlib.util.spec_from_file_location('example_'+path.parent.name.replace('-','_'),path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    signature=inspect.signature(module.workflow)
+    variadic=any(p.kind is inspect.Parameter.VAR_KEYWORD for p in signature.parameters.values())
+    for keyword in ('torch','jt','device','workdir','model','warmup','iterations'):
+        if keyword in signature.parameters or variadic:continue
+        raise AssertionError(str(path)+' does not accept '+keyword)

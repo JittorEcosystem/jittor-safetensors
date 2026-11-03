@@ -4,6 +4,19 @@ Prepare [quickstart](quickstart.en.md), then run `python tools/run_upstream_test
 
 The runner verifies complete source/wheel inventories, stages original tests and data outside the checkout, isolates plugin settings and records setup/call/teardown per node. All-skip/xfail runs do not pass. Raw records cannot be overwritten.
 
+<a id="workflows"></a>
+## Tutorial workflows
+
+Independent tutorials are implemented by `examples/<task>/run.py` and executed on the real device by `tools/run_workflow.py`, which reuses the source/wheel checks, framework byte locks and fallback counters:
+
+```bash
+python tools/run_workflow.py --task roundtrip --backend jittor --warmup 0 --iterations 1 --evidence "$STATE/roundtrip-file.json"
+```
+
+Use `--backend torch` in an independent native environment for the reference; it must not inherit the shim. The file-level example calls the official `save_file`/`load_file`, recording the file byte hash, device placement and measured duration. Later tasks reuse this entry point and add `--model` for checkpoint-based workflows.
+
+After a run, register the raw record from the state directory with `python tools/collect_evidence.py --write <evidence files...>` and regenerate both pages with `python tools/support_matrix.py --write`. A new record replaces the row for the same task, backend and device; a `--device cuda` record only counts as partially verified when the matching independent native reference agrees on that device.
+
 <a id="acceptance"></a>
 ## Acceptance criteria
 

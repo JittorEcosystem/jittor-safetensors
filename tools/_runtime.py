@@ -1,4 +1,4 @@
-"""Fail-closed installed package identity and CPU execution context."""
+"""Fail-closed installed package identity and CPU/CUDA execution context."""
 from contextlib import contextmanager, ExitStack
 from importlib import metadata
 import json,os,platform,sys
@@ -38,12 +38,13 @@ def sync(torch,jt):
 
 @contextmanager
 def runtime_context(backend,device='cpu'):
-    if device!='cpu':raise ValueError('This execution recipe currently admits CPU only')
+    if device not in ('cpu','cuda'):raise ValueError('This execution recipe admits CPU and CUDA only')
     lock,_=check();config=json.loads((ROOT/'compatibility.json').read_text())
     if backend=='jittor':os.environ['JITTOR_TORCH_SHIM']='1'
     elif os.environ.get('JITTOR_TORCH_SHIM')=='1':raise RuntimeError('native reference inherits shim')
     import torch
     jt=None
+    if device=='cuda' and backend=='torch' and not torch.cuda.is_available():raise RuntimeError('CUDA requested but native torch sees no device')
     if backend=='jittor':
         import jittor as jt
         for name in ('jittor','jittor-compat'):
@@ -56,11 +57,14 @@ def runtime_context(backend,device='cpu'):
     with ExitStack() as stack:
         before=None
         if jt is not None:
-            stack.enter_context(jt.runtime.scope(use_cuda=0,backend_fallback='error'));before=int(jt.core.backend_fallback_count())
-        probe=torch.ones(4,device='cpu')
-        if probe.device.type!='cpu' or (probe+probe).sum().item()!=8:raise RuntimeError('CPU device probe failed')
+            stack.enter_context(jt.runtime.scope(use_cuda=int(device=='cuda'),backend_fallback='error'));before=int(jt.core.backend_fallback_count())
+        probe=torch.ones(4,device=device)
+        if probe.device.type!=device or (probe+probe).sum().item()!=8:raise RuntimeError(device+' device probe failed')
         sync(torch,jt)
         identity=dict(backend=backend,device=device,hardware=cpu_name(),tensor_owner=torch.Tensor.__module__,versions={'safetensors':metadata.version('safetensors'),'torch':str(torch.__version__)},upstream_commit=lock['commit'],upstream_files_sha256=installed_upstream(lock),framework_commit=config['framework']['commit'] if jt else None,compat_commit=config['framework'].get('compat_commit',config['framework']['commit']) if jt else None,fallback_before=before,framework_payload_sha256=framework_before)
+        if device=='cuda':
+            try:identity['device_name']=torch.cuda.get_device_name(0)
+            except Exception:identity['device_name']=None
         for dependency in ('numpy','pytest','jittor','jittor-compat'):
             if dependency.startswith('jittor') and jt is None:continue
             try:identity['versions'][dependency]=metadata.version(dependency)
