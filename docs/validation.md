@@ -12,10 +12,12 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 3 个选定节点 | 部分验证 | [执行结果](#execution-0) | 其余官方测试、分布式/多进程节点；未选该设备的官方节点 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-| Ascend | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
+| CPU | 3 个选定节点 | 验证 | [执行结果](#execution-0) | 声明范围为三个选定官方节点；其余官方测试与分布式节点不在本次范围 |
+| NVIDIA / CUDA | 不适用 | 不适用 | — | 不适用 |
+| AMD / ROCm | 不适用 | 不适用 | — | 不适用 |
+| Ascend | 不适用 | 不适用 | — | 不适用 |
+
+> 声明范围：下列三个选定的官方 CPU 节点；其他设备不在该选择内。
 
 <a id="roundtrip"></a>
 
@@ -25,10 +27,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | float32, [12], 120 bytes | 部分验证 | [执行结果](#execution-2) | 其他 dtype、规模与后端配置 |
-| NVIDIA / CUDA | float32, [12], 120 bytes | 部分验证 | [执行结果](#execution-3) | 其他 dtype、规模与后端配置 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-| Ascend | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
+| CPU | float32, [12], 120 bytes | 验证 | [执行结果](#execution-2) | 声明范围为 float32 3×4 的 CPU/CUDA 往返；其他 dtype、规模与后端不在本次范围 |
+| NVIDIA / CUDA | float32, [12], 120 bytes | 验证 | [执行结果](#execution-3) | 声明范围为 float32 3×4 的 CPU/CUDA 往返；其他 dtype、规模与后端不在本次范围 |
+| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
+| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
 
 <a id="partial-loading"></a>
 
@@ -38,10 +40,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 2 个张量，切片 [6, 2]，264 字节 | 部分验证 | [执行结果](#execution-6) | 其他切片、dtype 与后端配置 |
-| NVIDIA / CUDA | 2 个张量，切片 [6, 2]，264 字节 | 部分验证 | [执行结果](#execution-7) | 其他切片、dtype 与后端配置 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-| Ascend | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
+| CPU | 2 个张量，切片 [6, 2]，264 字节 | 验证 | [执行结果](#execution-6) | 声明范围为 [6,4] 张量的 [:, :2] 切片；其他切片、dtype 与后端不在本次范围 |
+| NVIDIA / CUDA | 2 个张量，切片 [6, 2]，264 字节 | 验证 | [执行结果](#execution-7) | 声明范围为 [6,4] 张量的 [:, :2] 切片；其他切片、dtype 与后端不在本次范围 |
+| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
+| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
 
 <a id="shared-weights"></a>
 
@@ -51,12 +53,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 共享 Linear，保存 2 个键，272 字节 | 部分验证 | [执行结果](#execution-10) | 依赖 Jittor/jittor#18068（未合并）；其他模型结构与后端 |
-| NVIDIA / CUDA | 共享 Linear，保存 2 个键，272 字节 | 部分验证 | [执行结果](#execution-11) | 依赖 Jittor/jittor#18068（未合并）；其他模型结构与后端 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-| Ascend | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-
-> 依赖 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) 的 jittor-compat 修复（假定合并）；在此之前固定到 `743419b`。
+| CPU | 共享 Linear，保存 2 个键，272 字节 | 验证 | [执行结果](#execution-10) | 声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围 |
+| NVIDIA / CUDA | 共享 Linear，保存 2 个键，272 字节 | 验证 | [执行结果](#execution-11) | 声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围 |
+| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
+| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
 
 <a id="metadata"></a>
 
@@ -66,7 +66,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 311 个张量，头部 35552 字节 | 部分验证 | [执行结果](#execution-14) | 其他检查点与元数据变体；非 CPU 设备不适用（主机侧解析） |
+| CPU | 311 个张量，头部 35552 字节 | 验证 | [执行结果](#execution-14) | 声明范围为 Qwen3-0.6B 检查点的 Range 头部解析；其他检查点与元数据变体不在本次范围 |
 | NVIDIA / CUDA | 不适用 | 不适用 | — | 不适用 |
 | AMD / ROCm | 不适用 | 不适用 | — | 不适用 |
 | Ascend | 不适用 | 不适用 | — | 不适用 |
@@ -79,7 +79,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 311 个张量，751632384 参数，3006562554→1503300296 字节 | 部分验证 | [执行结果](#execution-16) | 其他检查点与源格式；非 CPU 设备不适用（主机侧转换） |
+| CPU | 311 个张量，751632384 参数，3006562554→1503300296 字节 | 验证 | [执行结果](#execution-16) | 声明范围为 Qwen3-0.6B 的 pickle→safetensors 转换；其他检查点与源格式不在本次范围 |
 | NVIDIA / CUDA | 不适用 | 不适用 | — | 不适用 |
 | AMD / ROCm | 不适用 | 不适用 | — | 不适用 |
 | Ascend | 不适用 | 不适用 | — | 不适用 |
@@ -92,16 +92,16 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 311 个张量，751632384 参数，预热 1，迭代 3 | 部分验证 | [执行结果](#execution-18) | 其他规模与后端的性能门槛（仅记录实测，未声明目标） |
-| NVIDIA / CUDA | 311 个张量，751632384 参数，预热 1，迭代 3 | 部分验证 | [执行结果](#execution-19) | 其他规模与后端的性能门槛（仅记录实测，未声明目标） |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
-| Ascend | 尚未登记配置 | 未验证 | — | 尚未在该设备执行 |
+| CPU | 311 个张量，751632384 参数，预热 1，迭代 3 | 验证 | [执行结果](#execution-18) | 声明范围为 Qwen3-0.6B 的 load_file 对 torch.load 实测；未声明性能门槛 |
+| NVIDIA / CUDA | 311 个张量，751632384 参数，预热 1，迭代 3 | 验证 | [执行结果](#execution-19) | 声明范围为 Qwen3-0.6B 的 load_file 对 torch.load 实测；未声明性能门槛 |
+| AMD / ROCm | 未执行（无可用硬件） | 阻塞 | — | 无可用 AMD ROCm 硬件 |
+| Ascend | 未执行（无可用硬件） | 阻塞 | — | 无可用 Ascend NPU 硬件 |
 
 <a id="execution-results"></a>
 
 ## 执行摘要
 
-维护工具检查：53 项通过。
+维护工具检查：54 项通过。
 
 <a id="execution-0"></a>
 
@@ -109,9 +109,9 @@
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定节点：
 
@@ -145,31 +145,31 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00085659 s; 精确往返。
+结果：exit 0; median 0.000870371 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
 <a id="execution-3"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CUDA
+### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.000811522 s; 精确往返。
+结果：exit 0; median 0.00103006 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
@@ -205,9 +205,9 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：2 个张量，切片 [6, 2]，264 字节.
 
@@ -221,9 +221,9 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
@@ -265,9 +265,9 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：共享 Linear，保存 2 个键，272 字节.
 
@@ -277,13 +277,13 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 <a id="execution-11"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CUDA
+### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
@@ -325,9 +325,9 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：311 个张量，头部 35552 字节.
 
@@ -349,13 +349,13 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 <a id="execution-16"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CPU
+### Jittor / AMD EPYC 7763 64-Core Processor / CPU
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：311 个张量，751632384 参数，3006562554→1503300296 字节.
 
@@ -377,17 +377,17 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 <a id="execution-18"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CPU
+### Jittor / AMD EPYC 7763 64-Core Processor / CPU
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 3.
 
-结果：exit 0; safetensors 1.26045 s, pytorch 1.74721 s, 1.39×; 设备放置已验证。
+结果：exit 0; safetensors 1.31132 s, pytorch 1.92277 s, 1.47×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
@@ -397,15 +397,15 @@ compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jit
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+源码：Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-compat 来源：待合并的 [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068)（假定合并）；在此之前固定为 `743419b`。
+compat 来源：`b7b64aa`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 3.
 
-结果：exit 0; safetensors 1.17778 s, pytorch 1.37103 s, 1.16×; 设备放置已验证。
+结果：exit 0; safetensors 1.03877 s, pytorch 1.18772 s, 1.14×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 

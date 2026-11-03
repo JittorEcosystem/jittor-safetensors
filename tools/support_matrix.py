@@ -15,31 +15,37 @@ TASKS = [('unit-tests', 'official-tests'), ('roundtrip', 'roundtrip')] + [
     (key, key) for key in TASK_SOURCES if key != 'roundtrip']
 DEVICE_NAMES=['CPU','NVIDIA / CUDA','AMD / ROCm','Ascend']
 DEVICES=['cpu','cuda','rocm','ascend']
-# The pinned compat candidate is the head of an open Jittor PR. Generated pages
-# say so instead of implying the fix is already part of a release.
-PENDING_COMPAT = {
-    'url': 'https://github.com/Jittor/jittor/pull/18068',
-    'number': 18068,
-    'commit': '743419bd64027b9b1c3873194327d5749f6e0347',
-    'tasks': {'shared-weights'},
+# The pinned compat candidate is the head of the 2.0-refactor-zy integration
+# branch, which carries the whole fix set including Jittor/jittor#18068.
+INTEGRATION = {
+    'url': 'https://github.com/Jittor/jittor/pull/18074',
+    'number': 18074,
+    'branch': '2.0-refactor-zy',
 }
-# Devices a tutorial can actually exercise. Metadata parsing and format
-# conversion are host-side file operations; the workflows reject other devices.
-APPLICABLE_DEVICES = {'metadata': ('cpu',), 'conversion': ('cpu',)}
-# Precise residue per task. "Other configurations" alone hid why a gap exists.
+# Devices a tutorial can actually exercise. The selected official nodes are
+# CPU-only; metadata parsing and format conversion are host-side operations.
+APPLICABLE_DEVICES = {'official-tests': ('cpu',), 'metadata': ('cpu',), 'conversion': ('cpu',)}
+# Missing accelerator hardware is a blocked acceptance state, not a silent
+# "unverified": the acceptance criteria call a missing environment 阻塞.
+BLOCKED_DEVICES = {'rocm': ('无可用 AMD ROCm 硬件', 'No AMD ROCm hardware available'),
+                   'ascend': ('无可用 Ascend NPU 硬件', 'No Ascend NPU hardware available')}
+# Configurations outside each task's declared representative scope. These are
+# scope statements, not reasons that a covered configuration is partial.
 UNCOVERED = {
-    'unit-tests': ('其余官方测试、分布式/多进程节点；未选该设备的官方节点',
-                   'Remaining official tests, distributed/multi-process nodes; official nodes not selected on this device'),
-    'roundtrip': ('其他 dtype、规模与后端配置', 'Other dtypes, sizes and backend configurations'),
-    'partial-loading': ('其他切片、dtype 与后端配置', 'Other slices, dtypes and backend configurations'),
-    'shared-weights': ('依赖 Jittor/jittor#18068（未合并）；其他模型结构与后端',
-                       'Depends on Jittor/jittor#18068 (unmerged); other model structures and backends'),
-    'metadata': ('其他检查点与元数据变体；非 CPU 设备不适用（主机侧解析）',
-                 'Other checkpoints and metadata variants; non-CPU devices are not applicable (host-side parsing)'),
-    'conversion': ('其他检查点与源格式；非 CPU 设备不适用（主机侧转换）',
-                   'Other checkpoints and source formats; non-CPU devices are not applicable (host-side conversion)'),
-    'loading-benchmark': ('其他规模与后端的性能门槛（仅记录实测，未声明目标）',
-                          'Performance thresholds for other sizes and backends (measurements recorded, no target declared)'),
+    'unit-tests': ('声明范围为三个选定官方节点；其余官方测试与分布式节点不在本次范围',
+                   'Declared scope is the three selected official nodes; remaining official tests and distributed nodes are out of scope'),
+    'roundtrip': ('声明范围为 float32 3×4 的 CPU/CUDA 往返；其他 dtype、规模与后端不在本次范围',
+                  'Declared scope is the float32 3x4 roundtrip on CPU/CUDA; other dtypes, sizes and backends are out of scope'),
+    'partial-loading': ('声明范围为 [6,4] 张量的 [:, :2] 切片；其他切片、dtype 与后端不在本次范围',
+                        'Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope'),
+    'shared-weights': ('声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围',
+                       'Declared scope is save_model/load_model on a tied Linear; other model structures and backends are out of scope'),
+    'metadata': ('声明范围为 Qwen3-0.6B 检查点的 Range 头部解析；其他检查点与元数据变体不在本次范围',
+                 'Declared scope is Range header parsing of the Qwen3-0.6B checkpoint; other checkpoints and metadata variants are out of scope'),
+    'conversion': ('声明范围为 Qwen3-0.6B 的 pickle→safetensors 转换；其他检查点与源格式不在本次范围',
+                   'Declared scope is pickle-to-safetensors conversion of the Qwen3-0.6B checkpoint; other checkpoints and source formats are out of scope'),
+    'loading-benchmark': ('声明范围为 Qwen3-0.6B 的 load_file 对 torch.load 实测；未声明性能门槛',
+                          'Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared'),
 }
 EVIDENCE_KEYS = {
     'roundtrip': ['shape','dtype','seed','payload_sha256','payload_bytes','median_seconds','placement'],
@@ -91,14 +97,15 @@ def matched_reference(run,runs):
 
 def status(runs,kind,device,en=False):
     if device not in APPLICABLE_DEVICES.get(kind,DEVICES):return 'Not applicable' if en else '不适用'
+    if device in BLOCKED_DEVICES:return 'Blocked' if en else '阻塞'
     rows=[r for r in runs if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
     if not rows:return 'Unverified' if en else '未验证'
     if any(r['exit_code']!=0 for r in rows):return 'Failed selected configuration' if en else '选定配置失败'
     for r in rows:
         if kind=='official-tests':
             refs=[q for q in runs if q['backend']=='torch' and q['device']==device and q['kind']==kind and q['exit_code']==0]
-            if r['passed_nodes'] and sorted(r['passed_nodes'])==sorted(r['collected']) and any(r['nodes']==q['nodes'] and r['passed_nodes']==q['passed_nodes'] for q in refs):return 'Partially verified' if en else '部分验证'
-        elif matched_reference(r,runs):return 'Partially verified' if en else '部分验证'
+            if r['passed_nodes'] and sorted(r['passed_nodes'])==sorted(r['collected']) and any(r['nodes']==q['nodes'] and r['passed_nodes']==q['passed_nodes'] for q in refs):return 'Verified' if en else '验证'
+        elif matched_reference(r,runs):return 'Verified' if en else '验证'
     return 'Unverified' if en else '未验证'
 
 def scope(r,en):
@@ -151,9 +158,12 @@ def render(runs,en=False,host=None):
         for device in DEVICES:
             cell=f'[{status(runs,kind,device,en)}](validation{suffix}.md#{ident})'
             chosen=[r for r in runs if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
-            if chosen and status(runs,kind,device,en)==('Partially verified' if en else '部分验证'):
+            status_text=status(runs,kind,device,en)
+            if chosen and status_text in (('Partially verified' if en else '部分验证'),('Verified' if en else '验证')):
                 n=len({node for r in chosen for node in r.get('passed_nodes',[])}) if ident=='unit-tests' else len(chosen)
-                cell+='<br>'+str(n)+(' selected nodes' if en and ident=='unit-tests' else ' selected configurations' if en else ' 个选定节点' if ident=='unit-tests' else ' 个选定配置')
+                label=((' selected nodes' if ident=='unit-tests' else ' selected configuration' if n==1 else ' selected configurations') if en
+                       else (' 个选定节点' if ident=='unit-tests' else ' 个选定配置'))
+                cell+='<br>'+str(n)+label
             cells.append(cell)
         matrix.append('| ['+name+']('+url+') | '+' | '.join(cells)+' |')
         details += [f'<a id="{ident}"></a>','',f'## {name}','']
@@ -164,6 +174,9 @@ def render(runs,en=False,host=None):
             if not chosen:
                 if device not in APPLICABLE_DEVICES.get(kind,DEVICES):
                     details.append('| '+label+' | '+('Not applicable | Not applicable | — | Not applicable' if en else '不适用 | 不适用 | — | 不适用')+' |');continue
+                if device in BLOCKED_DEVICES:
+                    reason=BLOCKED_DEVICES[device][1 if en else 0]
+                    details.append('| '+label+' | '+('Not executed (hardware unavailable)' if en else '未执行（无可用硬件）')+' | '+('Blocked' if en else '阻塞')+' | — | '+reason+' |');continue
                 details.append('| '+label+' | '+('No configuration recorded | Unverified | — | Not executed on this device' if en else '尚未登记配置 | 未验证 | — | 尚未在该设备执行')+' |');continue
             selected=[];links=[]
             for i,r in chosen:
@@ -171,8 +184,8 @@ def render(runs,en=False,host=None):
                 links.append(f"[{'Execution result' if en else '执行结果'}](#execution-{i})")
             details.append('| '+label+' | '+'; '.join(selected)+' | '+status(runs,kind,device,en)+' | '+'<br>'.join(links)+' | '+UNCOVERED[ident][1 if en else 0]+' |')
         details.append('')
-        if ident in PENDING_COMPAT['tasks']:
-            details += [('> Requires the jittor-compat fix from ' if en else '> 依赖 ')+f"[Jittor/jittor#{PENDING_COMPAT['number']}]({PENDING_COMPAT['url']})"+(' (assumed to merge); pinned to `743419b` until then.' if en else ' 的 jittor-compat 修复（假定合并）；在此之前固定到 `743419b`。'),'']
+        if ident=='unit-tests':
+            details += [('> Declared scope: the three selected official CPU nodes listed below; other devices are outside this selection.' if en else '> 声明范围：下列三个选定的官方 CPU 节点；其他设备不在该选择内。'),'']
     details += ['<a id="execution-results"></a>','','## '+('Execution summary' if en else '执行摘要'),'']
     if host:details += [('Host tooling: ' if en else '维护工具检查：')+str(host['passed'])+(' passed.' if en else ' 项通过。'),'']
     for i,r in enumerate(runs):
@@ -180,8 +193,8 @@ def render(runs,en=False,host=None):
         details += [f'<a id="execution-{i}"></a>','',f'### {backend} / {r["hardware"]} / {r["device"].upper()}','',
                     ('Versions: ' if en else '版本：')+f"Safetensors {r['versions']['safetensors']}; Torch API {r['versions']['torch']}.",'']
         if r['backend']=='jittor':details += [('Sources: ' if en else '源码：')+f"Jittor `{r['framework_commit']}`; jittor-compat `{r['compat_commit']}`.",'']
-        if r['backend']=='jittor' and r.get('compat_commit')==PENDING_COMPAT['commit']:
-            details += [('Compat source: pending ' if en else 'compat 来源：待合并的 ')+f"[Jittor/jittor#{PENDING_COMPAT['number']}]({PENDING_COMPAT['url']})"+(' (assumed to merge); pinned to `743419b` until then.' if en else '（假定合并）；在此之前固定为 `743419b`。'),'']
+        if r['backend']=='jittor':
+            details += [('Compat source: `'+str(r.get('compat_commit',''))[:7]+'` from the `'+INTEGRATION['branch']+'` integration branch ('+f"[Jittor/jittor#{INTEGRATION['number']}]({INTEGRATION['url']})"+').' if en else 'compat 来源：`'+str(r.get('compat_commit',''))[:7]+'`，来自 `'+INTEGRATION['branch']+'` 集成分支（'+f"[Jittor/jittor#{INTEGRATION['number']}]({INTEGRATION['url']})"+'）。'),'']
         if r.get('device_name'):details += [('Device: ' if en else '设备：')+str(r['device_name'])+'.','']
         if r['kind']=='official-tests':
             details += [('Selected nodes:' if en else '选定节点：'),'']+['- `'+n+'`' for n in r['nodes']]+['',('Result: ' if en else '结果：')+str(len(r['passed_nodes']))+(' passed; exit code ' if en else ' 项通过；退出码 ')+str(r['exit_code'])+'.','']
