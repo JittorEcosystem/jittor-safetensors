@@ -45,11 +45,21 @@ def test_selected_failure_not_partial():
     assert status([dict(kind='official-tests',backend='jittor',device='cpu',exit_code=1)],'official-tests','cpu')=='选定配置失败'
 @pytest.mark.parametrize('en',[False,True])
 def test_template_anchors_and_order(en):
+    import support_matrix as module
     matrix,details=render([],en)
     assert matrix.index('#unit-tests')<matrix.index('#roundtrip')
     for ident in ['unit-tests','roundtrip']:assert f'id="{ident}"' in details
     assert 'CUDA' in matrix and 'Ascend' in matrix
-    assert matrix.count('Unverified' if en else '未验证')==4 * len(__import__('support_matrix').TASKS)
+    expected=sum(1 for ident,kind in module.TASKS for device in module.DEVICES
+                 if module.status([],kind,device,en)==('Unverified' if en else '未验证'))
+    assert matrix.count('Unverified' if en else '未验证')==expected
+@pytest.mark.parametrize('kind',['metadata','conversion'])
+def test_host_side_tasks_are_not_applicable_on_accelerators(kind):
+    import support_matrix as module
+    for device in ('cuda','rocm','ascend'):
+        assert module.status([],kind,device)==('不适用')
+        assert module.status([],kind,device,True)=='Not applicable'
+    assert module.status([],'roundtrip','cuda')=='未验证'
 @pytest.mark.parametrize('key',['upstream_commit','upstream_files_sha256'])
 def test_mismatched_evidence_rejected(key):
     lock,_=upstream.check();r=dict(upstream_commit=lock['commit'],upstream_files_sha256=lock['wheel']['files']);r[key]='bad'
