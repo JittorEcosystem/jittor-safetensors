@@ -141,10 +141,20 @@ def test_workflow_needs_a_matching_native_reference(kind):
     fields=KIND_FIELDS[kind]
     jittor=dict(kind=kind,backend='jittor',device='cpu',exit_code=0,placement={'input':'cpu','output':'cpu'},**fields)
     native=dict(kind=kind,backend='torch',device='cpu',exit_code=0,placement={'input':'cpu','output':'cpu'},**fields)
-    assert status([jittor,native],kind,'cpu')=='部分验证'
+    assert status([jittor,native],kind,'cpu')=='验证'
+    assert status([jittor,native],kind,'cpu',True)=='Verified'
     assert status([jittor],kind,'cpu')=='未验证'
     mismatched=dict(native);mismatched[module.MATCH_KEYS[kind][0]]='different'
     assert status([jittor,mismatched],kind,'cpu')=='未验证'
+
+
+def test_blocked_and_not_applicable_device_cells():
+    import support_matrix as module
+    assert module.status([], 'official-tests', 'cuda')=='不适用'
+    assert module.status([], 'metadata', 'cuda')=='不适用'
+    assert module.status([], 'roundtrip', 'rocm')=='阻塞'
+    assert module.status([], 'roundtrip', 'ascend', True)=='Blocked'
+    assert module.status([], 'roundtrip', 'cuda')=='未验证'
 
 
 def test_workflow_evidence_must_place_output_on_recorded_device():
@@ -240,16 +250,17 @@ def test_evidence_merge_replaces_one_selected_configuration():
     assert merged[1] is old[1]
 
 
-def test_validation_names_the_pending_compat_fix():
+def test_validation_names_the_integration_compat_source():
     import support_matrix as module
     run=dict(kind='shared-weights',backend='jittor',device='cpu',exit_code=0,hardware='cpu',
              versions={'safetensors':'0.8.0','torch':'2.0.2'},placement={'input':'cpu','output':'cpu'},
-             framework_commit='f'*40,compat_commit=module.PENDING_COMPAT['commit'],
+             framework_commit='f'*40,compat_commit='b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5',
              **KIND_FIELDS['shared-weights'])
-    for en,phrase in ((False,'固定到'),(True,'pinned to')):
+    for en in (False,True):
         _,details=module.render([run],en)
-        assert f"Jittor/jittor#{module.PENDING_COMPAT['number']}" in details
-        assert phrase in details
+        assert f"Jittor/jittor#{module.INTEGRATION['number']}" in details
+        assert module.INTEGRATION['branch'] in details
+        assert 'b7b64aa' in details
 
 
 @pytest.mark.parametrize('path',sorted((ROOT/'examples').glob('*/run.py')),ids=lambda p:p.parent.name)

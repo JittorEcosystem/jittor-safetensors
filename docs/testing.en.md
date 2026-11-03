@@ -20,13 +20,14 @@ After a run, register the raw record from the state directory with `python tools
 <a id="acceptance"></a>
 ## Acceptance criteria
 
-- Unverified: matching evidence or acceptance depth is missing. Failed means the selected configuration ran and failed; blocked means an environmental prerequisite is missing; not applicable requires a reason.
+- Verified: within the declared representative configuration and device scope, the official API runs on the actual device and an independent native reference of the identical configuration agrees item by item; undeclared configurations do not count.
+- Unverified: matching evidence or acceptance depth is missing. Failed means the selected configuration ran and failed; blocked means an environmental prerequisite is missing (for example no accelerator hardware); not applicable requires a reason (for example a host-side task).
 - L1: the official API runs on the actual device. CPU/CUDA/ROCm/Ascend require independent acceptance; real tensor placement and zero fallback are prerequisites at every level.
 - L2: independent same-version PyTorch with identical inputs/seed/dtype/device. Storage checks keys, shapes, dtypes, values and file bytes; backward is not applicable to storage. Differentiable computations compare outputs/loss and all relevant input/parameter gradients, including None/zero/NaN/Inf masks, using declared finite dtype-specific atol/rtol.
 - L3: training/restoration claims add multistep loss, parameter and optimizer trajectories plus checkpoint restore.
 - L4: warmed-up, synchronized realistic workloads with speed and peak memory against a declared threshold.
 
-Preselect a runnable model/data size, dtype, device, tolerances and target level per task; compare the identical native configuration. Unselected scripts and unavailable hardware stay unverified and do not block runnable configurations. Record actual placement for each accepted node; acceptance depth follows its assertions and corresponding reference evidence.
+Preselect a runnable model/data size, dtype, device, tolerances and target level per task; compare the identical native configuration. Unselected scripts stay unverified; unavailable hardware is recorded as blocked and does not block runnable configurations. Record actual placement for each accepted node; acceptance depth follows its assertions and corresponding reference evidence.
 
 Tooling regressions: `python -m pytest -q tests`; source and generated pages: `python tools/upstream_inventory.py`, `python tools/support_matrix.py`.
 

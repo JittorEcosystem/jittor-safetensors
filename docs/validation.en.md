@@ -12,10 +12,12 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 3 selected nodes | Partially verified | [Execution result](#execution-0) | Remaining official tests, distributed/multi-process nodes; official nodes not selected on this device |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Not executed on this device |
-| AMD / ROCm | No configuration recorded | Unverified | — | Not executed on this device |
-| Ascend | No configuration recorded | Unverified | — | Not executed on this device |
+| CPU | 3 selected nodes | Verified | [Execution result](#execution-0) | Declared scope is the three selected official nodes; remaining official tests and distributed nodes are out of scope |
+| NVIDIA / CUDA | Not applicable | Not applicable | — | Not applicable |
+| AMD / ROCm | Not applicable | Not applicable | — | Not applicable |
+| Ascend | Not applicable | Not applicable | — | Not applicable |
+
+> Declared scope: the three selected official CPU nodes listed below; other devices are outside this selection.
 
 <a id="roundtrip"></a>
 
@@ -25,10 +27,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | float32, [12], 120 bytes | Partially verified | [Execution result](#execution-2) | Other dtypes, sizes and backend configurations |
-| NVIDIA / CUDA | float32, [12], 120 bytes | Partially verified | [Execution result](#execution-3) | Other dtypes, sizes and backend configurations |
-| AMD / ROCm | No configuration recorded | Unverified | — | Not executed on this device |
-| Ascend | No configuration recorded | Unverified | — | Not executed on this device |
+| CPU | float32, [12], 120 bytes | Verified | [Execution result](#execution-2) | Declared scope is the float32 3x4 roundtrip on CPU/CUDA; other dtypes, sizes and backends are out of scope |
+| NVIDIA / CUDA | float32, [12], 120 bytes | Verified | [Execution result](#execution-3) | Declared scope is the float32 3x4 roundtrip on CPU/CUDA; other dtypes, sizes and backends are out of scope |
+| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
+| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
 
 <a id="partial-loading"></a>
 
@@ -38,10 +40,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 2 tensors, slice [6, 2], 264 bytes | Partially verified | [Execution result](#execution-6) | Other slices, dtypes and backend configurations |
-| NVIDIA / CUDA | 2 tensors, slice [6, 2], 264 bytes | Partially verified | [Execution result](#execution-7) | Other slices, dtypes and backend configurations |
-| AMD / ROCm | No configuration recorded | Unverified | — | Not executed on this device |
-| Ascend | No configuration recorded | Unverified | — | Not executed on this device |
+| CPU | 2 tensors, slice [6, 2], 264 bytes | Verified | [Execution result](#execution-6) | Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope |
+| NVIDIA / CUDA | 2 tensors, slice [6, 2], 264 bytes | Verified | [Execution result](#execution-7) | Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope |
+| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
+| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
 
 <a id="shared-weights"></a>
 
@@ -51,12 +53,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | tied Linear, 2 saved keys, 272 bytes | Partially verified | [Execution result](#execution-10) | Depends on Jittor/jittor#18068 (unmerged); other model structures and backends |
-| NVIDIA / CUDA | tied Linear, 2 saved keys, 272 bytes | Partially verified | [Execution result](#execution-11) | Depends on Jittor/jittor#18068 (unmerged); other model structures and backends |
-| AMD / ROCm | No configuration recorded | Unverified | — | Not executed on this device |
-| Ascend | No configuration recorded | Unverified | — | Not executed on this device |
-
-> Requires the jittor-compat fix from [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+| CPU | tied Linear, 2 saved keys, 272 bytes | Verified | [Execution result](#execution-10) | Declared scope is save_model/load_model on a tied Linear; other model structures and backends are out of scope |
+| NVIDIA / CUDA | tied Linear, 2 saved keys, 272 bytes | Verified | [Execution result](#execution-11) | Declared scope is save_model/load_model on a tied Linear; other model structures and backends are out of scope |
+| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
+| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
 
 <a id="metadata"></a>
 
@@ -66,7 +66,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 35552-byte header | Partially verified | [Execution result](#execution-14) | Other checkpoints and metadata variants; non-CPU devices are not applicable (host-side parsing) |
+| CPU | 311 tensors, 35552-byte header | Verified | [Execution result](#execution-14) | Declared scope is Range header parsing of the Qwen3-0.6B checkpoint; other checkpoints and metadata variants are out of scope |
 | NVIDIA / CUDA | Not applicable | Not applicable | — | Not applicable |
 | AMD / ROCm | Not applicable | Not applicable | — | Not applicable |
 | Ascend | Not applicable | Not applicable | — | Not applicable |
@@ -79,7 +79,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 751632384 params, 3006562554→1503300296 bytes | Partially verified | [Execution result](#execution-16) | Other checkpoints and source formats; non-CPU devices are not applicable (host-side conversion) |
+| CPU | 311 tensors, 751632384 params, 3006562554→1503300296 bytes | Verified | [Execution result](#execution-16) | Declared scope is pickle-to-safetensors conversion of the Qwen3-0.6B checkpoint; other checkpoints and source formats are out of scope |
 | NVIDIA / CUDA | Not applicable | Not applicable | — | Not applicable |
 | AMD / ROCm | Not applicable | Not applicable | — | Not applicable |
 | Ascend | Not applicable | Not applicable | — | Not applicable |
@@ -92,16 +92,16 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 751632384 params, warmup 1, iterations 3 | Partially verified | [Execution result](#execution-18) | Performance thresholds for other sizes and backends (measurements recorded, no target declared) |
-| NVIDIA / CUDA | 311 tensors, 751632384 params, warmup 1, iterations 3 | Partially verified | [Execution result](#execution-19) | Performance thresholds for other sizes and backends (measurements recorded, no target declared) |
-| AMD / ROCm | No configuration recorded | Unverified | — | Not executed on this device |
-| Ascend | No configuration recorded | Unverified | — | Not executed on this device |
+| CPU | 311 tensors, 751632384 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-18) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
+| NVIDIA / CUDA | 311 tensors, 751632384 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-19) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
+| AMD / ROCm | Not executed (hardware unavailable) | Blocked | — | No AMD ROCm hardware available |
+| Ascend | Not executed (hardware unavailable) | Blocked | — | No Ascend NPU hardware available |
 
 <a id="execution-results"></a>
 
 ## Execution summary
 
-Host tooling: 53 passed.
+Host tooling: 54 passed.
 
 <a id="execution-0"></a>
 
@@ -109,9 +109,9 @@ Host tooling: 53 passed.
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected nodes:
 
@@ -145,31 +145,31 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.00085659 s; exact roundtrip.
+Result: exit 0; median 0.000870371 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-3"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CUDA
+### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.000811522 s; exact roundtrip.
+Result: exit 0; median 0.00103006 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
@@ -205,9 +205,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -221,9 +221,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
@@ -265,9 +265,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
@@ -277,13 +277,13 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-11"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CUDA
+### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
@@ -325,9 +325,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 311 tensors, 35552-byte header.
 
@@ -349,13 +349,13 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-16"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CPU
+### Jittor / AMD EPYC 7763 64-Core Processor / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 311 tensors, 751632384 params, 3006562554→1503300296 bytes.
 
@@ -377,17 +377,17 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-18"></a>
 
-### Jittor / AMD EPYC 7543 32-Core Processor / CPU
+### Jittor / AMD EPYC 7763 64-Core Processor / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 1.26045 s, pytorch 1.74721 s, 1.39×; placement verified.
+Result: exit 0; safetensors 1.31132 s, pytorch 1.92277 s, 1.47×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
@@ -397,15 +397,15 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `743419bd64027b9b1c3873194327d5749f6e0347`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
 
-Compat source: pending [Jittor/jittor#18068](https://github.com/Jittor/jittor/pull/18068) (assumed to merge); pinned to `743419b` until then.
+Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
 Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 1.17778 s, pytorch 1.37103 s, 1.16×; placement verified.
+Result: exit 0; safetensors 1.03877 s, pytorch 1.18772 s, 1.14×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 

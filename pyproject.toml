@@ -9,7 +9,7 @@ requires-python = ">=3.10"
 dependencies = ["safetensors==0.8.0"]
 license = {text = "Apache-2.0"}
 [project.optional-dependencies]
-candidate = ["jittor @ https://github.com/Jittor/jittor/archive/0a23c2410cf3571e15200466b4caf4019f90d8cf.zip", "jittor-compat @ https://github.com/Jittor/jittor/archive/743419bd64027b9b1c3873194327d5749f6e0347.zip#subdirectory=compat"]
+candidate = ["jittor @ https://github.com/Jittor/jittor/archive/0a23c2410cf3571e15200466b4caf4019f90d8cf.zip", "jittor-compat @ https://github.com/Jittor/jittor/archive/b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5.zip#subdirectory=compat"]
 test = ["pytest>=7", "build"]
 [tool.setuptools.packages.find]
 include = ["jittor_safetensors*"]
