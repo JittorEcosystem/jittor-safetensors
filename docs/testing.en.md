@@ -16,3 +16,7 @@ The runner verifies complete source/wheel inventories, stages original tests and
 Preselect a runnable model/data size, dtype, device, tolerances and target level per task; compare the identical native configuration. Unselected scripts and unavailable hardware stay unverified and do not block runnable configurations. Record actual placement for each accepted node; acceptance depth follows its assertions and corresponding reference evidence.
 
 Tooling regressions: `python -m pytest -q tests`; source and generated pages: `python tools/upstream_inventory.py`, `python tools/support_matrix.py`.
+
+## Task granularity and priority
+
+Tasks follow independent official tutorial workflows: tensor save/load, lazy slices, shared-weight models, metadata inspection, weight conversion and loading benchmarks. Everyday I/O comes first and performance last; roundtrip evidence applies only to its own task.

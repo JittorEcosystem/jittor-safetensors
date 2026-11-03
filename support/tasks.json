@@ -6,5 +6,25 @@
   "roundtrip": {
     "zh": "张量序列化与加载",
     "en": "Tensor serialization and loading"
+  },
+  "partial-loading": {
+    "zh": "按需读取张量切片",
+    "en": "Lazy tensor-slice loading"
+  },
+  "shared-weights": {
+    "zh": "共享权重模型保存与恢复",
+    "en": "Shared-weight model save and restore"
+  },
+  "metadata": {
+    "zh": "远程权重元数据读取",
+    "en": "Remote weight metadata inspection"
+  },
+  "conversion": {
+    "zh": "模型权重格式转换",
+    "en": "Model weight format conversion"
+  },
+  "loading-benchmark": {
+    "zh": "模型权重加载测速",
+    "en": "Model weight loading benchmark"
   }
 }

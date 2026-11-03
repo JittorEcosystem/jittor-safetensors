@@ -21,11 +21,76 @@
 
 ## 张量序列化与加载
 
-[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/index.mdx)
+[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/index.mdx#usage)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | float32, [1048576], 4194384 bytes | 部分验证 | [执行结果](#execution-3) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="partial-loading"></a>
+
+## 按需读取张量切片
+
+[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/index.mdx#load-tensors)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="shared-weights"></a>
+
+## 共享权重模型保存与恢复
+
+[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/torch_shared_tensors.mdx)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="metadata"></a>
+
+## 远程权重元数据读取
+
+[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/metadata_parsing.mdx)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="conversion"></a>
+
+## 模型权重格式转换
+
+[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/convert-weights.md)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="loading-benchmark"></a>
+
+## 模型权重加载测速
+
+[官方示例](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/speed.mdx)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
 | NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |

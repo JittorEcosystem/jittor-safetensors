@@ -3,7 +3,16 @@ import argparse,json
 from upstream_inventory import ROOT,check
 from run_upstream_tests import passed_nodes
 import framework_identity
-TASKS=[('unit-tests','official-tests'),('roundtrip','roundtrip')]
+TASK_SOURCES = {
+    'roundtrip': 'docs/source/index.mdx#usage',
+    'partial-loading': 'docs/source/index.mdx#load-tensors',
+    'shared-weights': 'docs/source/torch_shared_tensors.mdx',
+    'metadata': 'docs/source/metadata_parsing.mdx',
+    'conversion': 'docs/source/convert-weights.md',
+    'loading-benchmark': 'docs/source/speed.mdx',
+}
+TASKS = [('unit-tests', 'official-tests'), ('roundtrip', 'roundtrip')] + [
+    (key, key) for key in TASK_SOURCES if key != 'roundtrip']
 DEVICE_NAMES=['CPU','NVIDIA / CUDA','AMD / ROCm','Ascend']
 DEVICES=['cpu','cuda','rocm','ascend']
 def validate(record,lock):
@@ -43,6 +52,9 @@ def render(runs,en=False,host=None):
     lock=json.loads((ROOT/'upstream/lock.json').read_text())
     source='docs/source/index.mdx'
     if source not in lock['files']:raise ValueError('Official save/load tutorial is not source-locked')
+    for path in TASK_SOURCES.values():
+        if path.split('#')[0] not in lock['files']:
+            raise ValueError('Task tutorial is not source-locked: ' + path)
     tutorial=lock['repository']+'/blob/'+lock['commit']+'/'+source
     matrix=['# '+('Feature and hardware support' if en else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
             'Tasks are ordered by recommended implementation priority; start from the top. Click a device status to see selected configurations and results.' if en else '按建议实施优先级排序，先从上面的任务开始。点击芯片状态查看已测配置与结果。','',
@@ -56,7 +68,9 @@ def render(runs,en=False,host=None):
         kind=kinds[ident]
         title=names[ident]
         if set(title)!={'zh','en'} or any(not isinstance(v,str) or not v.strip() or any(c in v for c in '\n|[]<>') for v in title.values()):raise ValueError('Invalid bilingual task name')
-        name=title['en' if en else 'zh'];url=f'testing{suffix}.md' if ident=='unit-tests' else tutorial
+        name=title['en' if en else 'zh']
+        task_source = TASK_SOURCES.get(ident, source)
+        url=f'testing{suffix}.md' if ident=='unit-tests' else lock['repository']+'/blob/'+lock['commit']+'/'+task_source
         cells=[]
         for device in DEVICES:
             cell=f'[{status(runs,kind,device,en)}](validation{suffix}.md#{ident})'
@@ -67,7 +81,7 @@ def render(runs,en=False,host=None):
             cells.append(cell)
         matrix.append('| ['+name+']('+url+') | '+' | '.join(cells)+' |')
         details += [f'<a id="{ident}"></a>','',f'## {name}','']
-        if ident!='unit-tests':details += [f"[{'Official example' if en else '官方示例'}]({tutorial})",'']
+        if ident!='unit-tests':details += [f"[{'Official example' if en else '官方示例'}]({url})",'']
         details += ['| '+('Device | Selected scope | Result | Evidence | Not covered' if en else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for device,label in zip(DEVICES,DEVICE_NAMES):
             chosen=[(i,r) for i,r in enumerate(runs) if r['kind']==kind and r['backend']=='jittor' and r['device']==device]

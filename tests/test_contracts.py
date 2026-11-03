@@ -49,7 +49,7 @@ def test_template_anchors_and_order(en):
     assert matrix.index('#unit-tests')<matrix.index('#roundtrip')
     for ident in ['unit-tests','roundtrip']:assert f'id="{ident}"' in details
     assert 'CUDA' in matrix and 'Ascend' in matrix
-    assert matrix.count('Unverified' if en else '未验证')==8
+    assert matrix.count('Unverified' if en else '未验证')==4 * len(__import__('support_matrix').TASKS)
 @pytest.mark.parametrize('key',['upstream_commit','upstream_files_sha256'])
 def test_mismatched_evidence_rejected(key):
     lock,_=upstream.check();r=dict(upstream_commit=lock['commit'],upstream_files_sha256=lock['wheel']['files']);r[key]='bad'
@@ -105,7 +105,7 @@ def test_measured_subset_uses_partial_status_and_source_link():
     matrix,details=render(runs)
     assert matrix.count('[部分验证]')==2
     assert '3 个选定节点' in matrix
-    assert '/docs/source/index.mdx)' in matrix
+    assert '/docs/source/index.mdx#usage)' in matrix
     assert details.index('## 单测')<details.index('## 执行摘要')
     assert all(f'id="execution-{i}"' in details for i in range(len(runs)))
     for run in runs:
@@ -157,3 +157,18 @@ def test_task_priority_comes_from_names_order_with_unit_tests_first(tmp_path,mon
     assert positions==sorted(positions)
     wording='recommended implementation priority' if en else '建议实施优先级'
     assert wording in matrix and wording in ledger
+
+
+def test_independent_tutorial_tasks_do_not_inherit_roundtrip_evidence():
+    import support_matrix as module
+    matrix, details = module.render([], False)
+    expected = {'roundtrip', 'partial-loading', 'shared-weights', 'metadata', 'conversion', 'loading-benchmark'}
+    assert set(module.TASK_SOURCES) == expected
+    for task in expected:
+        assert f'id="{task}"' in details
+    run = {'kind': 'roundtrip', 'backend': 'jittor', 'device': 'cpu', 'exit_code': 0}
+    for task in expected - {'roundtrip'}:
+        assert module.status([run], task, 'cpu', True) == 'Unverified'
+    lock = json.loads((ROOT / 'upstream/lock.json').read_text())
+    for source in module.TASK_SOURCES.values():
+        assert source.split('#')[0] in lock['files']
