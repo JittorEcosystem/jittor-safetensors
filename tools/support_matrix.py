@@ -3,7 +3,8 @@ import argparse,json
 from upstream_inventory import ROOT,check
 from run_upstream_tests import passed_nodes
 import framework_identity
-TASKS=[('unit-tests','单测','Unit tests','official-tests'),('roundtrip','张量序列化与加载','Tensor serialization and loading','roundtrip')]
+TASKS=[('unit-tests','official-tests'),('roundtrip','roundtrip')]
+DEVICE_NAMES=['CPU','NVIDIA / CUDA','AMD / ROCm','Ascend']
 DEVICES=['cpu','cuda','rocm','ascend']
 def validate(record,lock):
     if record['upstream_commit']!=lock['commit'] or record.get('upstream_files_sha256')!=lock['wheel']['files']:raise ValueError('evidence source mismatch')
@@ -31,35 +32,67 @@ def status(runs,kind,device,en=False):
     # Only a matched native roundtrip establishes bounded value equivalence.
     for r in rows:
         refs=[q for q in runs if q['backend']=='torch' and q['device']==device and q['kind']==kind and q['exit_code']==0]
-        if kind=='roundtrip' and any(all(r.get(k)==q.get(k) for k in ['shape','dtype','seed','payload_sha256','payload_bytes']) for q in refs):return 'Verified selected configuration' if en else '选定配置已验证'
-        if kind=='official-tests' and r['passed_nodes'] and sorted(r['passed_nodes'])==sorted(r['collected']) and any(r['nodes']==q['nodes'] and r['passed_nodes']==q['passed_nodes'] for q in refs):return 'Selected tests passed' if en else '选定单测通过'
+        if kind=='roundtrip' and any(all(r.get(k)==q.get(k) for k in ['shape','dtype','seed','payload_sha256','payload_bytes']) for q in refs):return 'Partially verified' if en else '部分验证'
+        if kind=='official-tests' and r['passed_nodes'] and sorted(r['passed_nodes'])==sorted(r['collected']) and any(r['nodes']==q['nodes'] and r['passed_nodes']==q['passed_nodes'] for q in refs):return 'Partially verified' if en else '部分验证'
     return 'Unverified' if en else '未验证'
 
 def render(runs,en=False,host=None):
-    suffix='.en' if en else '';lang=2 if en else 1
-    matrix=['# '+('Support' if en else '支持范围'),'','Unverified means no matching acceptance evidence. Status applies to the selected configuration; other hardware needs independent execution.' if en else '未验证表示缺少匹配的验收证据。状态限定于选定配置；其他芯片独立验收。','',f'[Testing](testing{suffix}.md) · [Validation](validation{suffix}.md)' if en else '[测试方法](testing.md) · [验证记录](validation.md)','','| '+('Task' if en else '任务')+' | CPU | CUDA | ROCm | Ascend |','| --- | --- | --- | --- | --- |']
-    details=['# '+('Validation records' if en else '验证记录'),'','[Acceptance criteria](testing.en.md#acceptance)' if en else '[验收标准](testing.md#acceptance)','']
-    for task in TASKS:
-        ident,name,kind=task[0],task[lang],task[3]
-        matrix.append('| '+(f'[{name}](testing{suffix}.md)' if ident=='unit-tests' else name)+' | '+' | '.join(f'[{status(runs,kind,d,en)}](validation{suffix}.md#{ident})' for d in DEVICES)+' |')
-        details += [f'<a id="{ident}"></a>',f'## {name}','',('**Devices:** CPU; CUDA/ROCm/Ascend unverified.' if en else '**设备：** CPU；CUDA/ROCm/Ascend 未验证。'),'']
-        if ident=='unit-tests' and host:
-            details += [('**Host tooling:** ' if en else '**维护工具单测：** ')+str(host['passed'])+(' passed; source integrity, backend identity, phase outcomes and report generation.' if en else ' 项通过；覆盖源码完整性、后端身份、阶段结果与报告生成。'),'']
-        chosen=[r for r in runs if r['kind']==kind]
-        if not chosen:details += [('**Selected configuration:** no execution record.' if en else '**已选配置：** 暂无执行记录。'),'']
-        for r in chosen:
-            backend='Jittor' if r['backend']=='jittor' else 'Native PyTorch'
-            details += [f'### {backend} / {r["hardware"]} / CPU','',f'**'+('Versions' if en else '版本')+f':** Safetensors {r["versions"]["safetensors"]}; Torch API {r["versions"]["torch"]}.','']
-            if r['backend']=='jittor':
-                details += [('**Sources:** ' if en else '**源码：** ')+f"Jittor `{r['framework_commit']}`; jittor-compat `{r['compat_commit']}`.",'']
-            if kind=='official-tests':
-                details += [('**Selected configuration:** ' if en else '**已选配置：** ')+', '.join('`'+n+'`' for n in r['nodes']), '',('**Result:** ' if en else '**结果：** ')+str(len(r['passed_nodes']))+(' passed; exit code ' if en else ' 项通过；退出码 ')+str(r['exit_code'])+'.','']
-                for report in r['reports']:
-                    if report['outcome']!='passed':details += [f'- `{report["nodeid"]}`: {report["when"]} {report["outcome"]}.']
-            else:details += [('**Selected configuration:** ' if en else '**已选配置：** ')+f'{r["dtype"]}, {r["shape"]}, seed {r["seed"]}, warmup {r["warmup"]}, iterations {r["iterations"]}.','',('**Result:** ' if en else '**结果：** ')+f'exit {r["exit_code"]}; '+(f'median {r["median_seconds"]:.6g} s; exact roundtrip.' if r['exit_code']==0 else r.get('error','failed')),'']
-            details += [('**Evidence:** fixed upstream payload verified before/after execution; '+('zero Jittor fallback.' if r['backend']=='jittor' else 'independent native Torch runtime.') if en else '**证据：** 执行前后校验固定上游完整文件；'+('Jittor fallback 无增加。' if r['backend']=='jittor' else '独立原生 Torch 环境。')),'']
-        details += [('**Uncovered:** other models, dtypes, sizes and devices; distributed storage and production throughput. Serialization has no backward operation.' if en else '**未覆盖：** 其他模型、dtype、规模与设备；分布式存储及生产吞吐。序列化不涉及反向传播。'),'']
-    return '\n'.join(matrix)+'\n','\n'.join(details)
+    suffix='.en' if en else ''
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    if set(names)!={key for key,_ in TASKS}:raise ValueError('Task names differ from the fixed task inventory')
+    lock=json.loads((ROOT/'upstream/lock.json').read_text())
+    source='docs/source/index.mdx'
+    if source not in lock['files']:raise ValueError('Official save/load tutorial is not source-locked')
+    tutorial=lock['repository']+'/blob/'+lock['commit']+'/'+source
+    matrix=['# '+('Feature and hardware support' if en else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
+            'Click a device status to see selected configurations and results.' if en else '点击芯片状态查看已测配置与结果。','',
+            f'[Validation records](validation{suffix}.md) · [Acceptance and reproduction](testing{suffix}.md#acceptance)' if en else '[验证记录](validation.md) · [验收标准与复现方法](testing.md#acceptance)','',
+            '| '+('Task' if en else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|---|']
+    details=['# '+('Validation records' if en else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
+             'Representative configurations and results by task and device.' if en else '按任务和芯片查看代表配置与验证结果。','',
+             f'[Testing](testing{suffix}.md) · [Support](support{suffix}.md)','']
+    for ident,kind in TASKS:
+        title=names[ident]
+        if set(title)!={'zh','en'} or any(not isinstance(v,str) or not v.strip() or any(c in v for c in '\n|[]<>') for v in title.values()):raise ValueError('Invalid bilingual task name')
+        name=title['en' if en else 'zh'];url=f'testing{suffix}.md' if ident=='unit-tests' else tutorial
+        cells=[]
+        for device in DEVICES:
+            cell=f'[{status(runs,kind,device,en)}](validation{suffix}.md#{ident})'
+            chosen=[r for r in runs if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
+            if chosen and status(runs,kind,device,en)==('Partially verified' if en else '部分验证'):
+                n=len({node for r in chosen for node in r.get('passed_nodes',[])}) if ident=='unit-tests' else len(chosen)
+                cell+='<br>'+str(n)+(' selected nodes' if en and ident=='unit-tests' else ' selected configurations' if en else ' 个选定节点' if ident=='unit-tests' else ' 个选定配置')
+            cells.append(cell)
+        matrix.append('| ['+name+']('+url+') | '+' | '.join(cells)+' |')
+        details += [f'<a id="{ident}"></a>','',f'## {name}','']
+        if ident!='unit-tests':details += [f"[{'Official example' if en else '官方示例'}]({tutorial})",'']
+        details += ['| '+('Device | Selected scope | Result | Evidence | Not covered' if en else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
+        for device,label in zip(DEVICES,DEVICE_NAMES):
+            chosen=[(i,r) for i,r in enumerate(runs) if r['kind']==kind and r['backend']=='jittor' and r['device']==device]
+            if not chosen:
+                details.append('| '+label+' | '+('No configuration recorded | Unverified | — | Unverified' if en else '尚未登记配置 | 未验证 | — | 未验证')+' |');continue
+            selected=[];links=[]
+            for i,r in chosen:
+                selected.append((str(len(r['passed_nodes']))+(' selected nodes' if en else ' 个选定节点')) if kind=='official-tests' else f"{r['dtype']}, {r['shape']}, {r['payload_bytes']} bytes")
+                links.append(f"[{'Execution result' if en else '执行结果'}](#execution-{i})")
+            details.append('| '+label+' | '+'; '.join(selected)+' | '+status(runs,kind,device,en)+' | '+'<br>'.join(links)+' | '+('Other configurations' if en else '其他配置')+' |')
+        details.append('')
+    details += ['<a id="execution-results"></a>','','## '+('Execution summary' if en else '执行摘要'),'']
+    if host:details += [('Host tooling: ' if en else '维护工具检查：')+str(host['passed'])+(' passed.' if en else ' 项通过。'),'']
+    for i,r in enumerate(runs):
+        backend='Jittor' if r['backend']=='jittor' else 'Native PyTorch'
+        details += [f'<a id="execution-{i}"></a>','',f'### {backend} / {r["hardware"]} / {r["device"].upper()}','',
+                    ('Versions: ' if en else '版本：')+f"Safetensors {r['versions']['safetensors']}; Torch API {r['versions']['torch']}.",'']
+        if r['backend']=='jittor':details += [('Sources: ' if en else '源码：')+f"Jittor `{r['framework_commit']}`; jittor-compat `{r['compat_commit']}`.",'']
+        if r['kind']=='official-tests':
+            details += [('Selected nodes:' if en else '选定节点：'),'']+['- `'+n+'`' for n in r['nodes']]+['',('Result: ' if en else '结果：')+str(len(r['passed_nodes']))+(' passed; exit code ' if en else ' 项通过；退出码 ')+str(r['exit_code'])+'.','']
+            for report in r['reports']:
+                if report['outcome']!='passed':details += [f'- `{report["nodeid"]}`: {report["when"]} {report["outcome"]}.']
+        else:
+            details += [('Selected configuration: ' if en else '选定配置：')+f"{r['dtype']}, {r['shape']}, seed {r['seed']}, warmup {r['warmup']}, iterations {r['iterations']}.",'',
+                        ('Result: ' if en else '结果：')+f"exit {r['exit_code']}; "+(f"median {r['median_seconds']:.6g} s; exact roundtrip." if r['exit_code']==0 else r.get('error','failed')),'']
+        details += [('Evidence: fixed upstream payload checked before and after execution; '+('zero Jittor fallback.' if r['backend']=='jittor' else 'independent native Torch runtime.') if en else '证据：执行前后校验固定上游完整文件；'+('Jittor fallback 无增加。' if r['backend']=='jittor' else '独立原生 Torch 环境。')),'']
+    return '\n'.join(matrix).rstrip()+'\n','\n'.join(details).rstrip()+'\n'
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--write',action='store_true');a=p.parse_args();lock,_=check();results=json.loads((ROOT/'support/results.json').read_text());runs=results['runs']

@@ -1,63 +1,97 @@
 # Validation records
 
-[Acceptance criteria](testing.en.md#acceptance)
+[中文](validation.md) · [English](validation.en.md)
+
+Representative configurations and results by task and device.
+
+[Testing](testing.en.md) · [Support](support.en.md)
 
 <a id="unit-tests"></a>
+
 ## Unit tests
 
-**Devices:** CPU; CUDA/ROCm/Ascend unverified.
-
-**Host tooling:** 29 passed; source integrity, backend identity, phase outcomes and report generation.
-
-### Native PyTorch / AMD EPYC 9554 64-Core Processor / CPU
-
-**Versions:** Safetensors 0.8.0; Torch API 2.11.0+cpu.
-
-**Selected configuration:** `tests/test_pt_comparison.py::TorchTestCase::test_serialization`, `tests/test_pt_comparison.py::TorchTestCase::test_in_memory`, `tests/test_pt_comparison.py::TorchTestCase::test_zero_sized`
-
-**Result:** 3 passed; exit code 0.
-
-**Evidence:** fixed upstream payload verified before/after execution; independent native Torch runtime.
-
-### Jittor / AMD EPYC 9554 64-Core Processor / CPU
-
-**Versions:** Safetensors 0.8.0; Torch API 2.0.2.
-
-**Sources:** Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0`.
-
-**Selected configuration:** `tests/test_pt_comparison.py::TorchTestCase::test_serialization`, `tests/test_pt_comparison.py::TorchTestCase::test_in_memory`, `tests/test_pt_comparison.py::TorchTestCase::test_zero_sized`
-
-**Result:** 3 passed; exit code 0.
-
-**Evidence:** fixed upstream payload verified before/after execution; zero Jittor fallback.
-
-**Uncovered:** other models, dtypes, sizes and devices; distributed storage and production throughput. Serialization has no backward operation.
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | 3 selected nodes | Partially verified | [Execution result](#execution-1) | Other configurations |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="roundtrip"></a>
+
 ## Tensor serialization and loading
 
-**Devices:** CPU; CUDA/ROCm/Ascend unverified.
+[Official example](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/index.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | float32, [1048576], 4194384 bytes | Partially verified | [Execution result](#execution-3) | Other configurations |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="execution-results"></a>
+
+## Execution summary
+
+Host tooling: 31 passed.
+
+<a id="execution-0"></a>
 
 ### Native PyTorch / AMD EPYC 9554 64-Core Processor / CPU
 
-**Versions:** Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
-**Selected configuration:** float32, [1048576], seed 0, warmup 2, iterations 10.
+Selected nodes:
 
-**Result:** exit 0; median 0.0404247 s; exact roundtrip.
+- `tests/test_pt_comparison.py::TorchTestCase::test_serialization`
+- `tests/test_pt_comparison.py::TorchTestCase::test_in_memory`
+- `tests/test_pt_comparison.py::TorchTestCase::test_zero_sized`
 
-**Evidence:** fixed upstream payload verified before/after execution; independent native Torch runtime.
+Result: 3 passed; exit code 0.
+
+Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
+
+<a id="execution-1"></a>
 
 ### Jittor / AMD EPYC 9554 64-Core Processor / CPU
 
-**Versions:** Safetensors 0.8.0; Torch API 2.0.2.
+Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-**Sources:** Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0`.
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0`.
 
-**Selected configuration:** float32, [1048576], seed 0, warmup 2, iterations 10.
+Selected nodes:
 
-**Result:** exit 0; median 0.0011022 s; exact roundtrip.
+- `tests/test_pt_comparison.py::TorchTestCase::test_serialization`
+- `tests/test_pt_comparison.py::TorchTestCase::test_in_memory`
+- `tests/test_pt_comparison.py::TorchTestCase::test_zero_sized`
 
-**Evidence:** fixed upstream payload verified before/after execution; zero Jittor fallback.
+Result: 3 passed; exit code 0.
 
-**Uncovered:** other models, dtypes, sizes and devices; distributed storage and production throughput. Serialization has no backward operation.
+Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
+
+<a id="execution-2"></a>
+
+### Native PyTorch / AMD EPYC 9554 64-Core Processor / CPU
+
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+
+Selected configuration: float32, [1048576], seed 0, warmup 2, iterations 10.
+
+Result: exit 0; median 0.0404247 s; exact roundtrip.
+
+Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
+
+<a id="execution-3"></a>
+
+### Jittor / AMD EPYC 9554 64-Core Processor / CPU
+
+Versions: Safetensors 0.8.0; Torch API 2.0.2.
+
+Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0`.
+
+Selected configuration: float32, [1048576], seed 0, warmup 2, iterations 10.
+
+Result: exit 0; median 0.0011022 s; exact roundtrip.
+
+Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.

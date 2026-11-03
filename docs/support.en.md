@@ -1,10 +1,12 @@
-# Support
+# Feature and hardware support
 
-Unverified means no matching acceptance evidence. Status applies to the selected configuration; other hardware needs independent execution.
+[中文](support.md) · [English](support.en.md)
 
-[Testing](testing.en.md) · [Validation](validation.en.md)
+Click a device status to see selected configurations and results.
 
-| Task | CPU | CUDA | ROCm | Ascend |
-| --- | --- | --- | --- | --- |
-| [Unit tests](testing.en.md) | [Selected tests passed](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
-| Tensor serialization and loading | [Verified selected configuration](validation.en.md#roundtrip) | [Unverified](validation.en.md#roundtrip) | [Unverified](validation.en.md#roundtrip) | [Unverified](validation.en.md#roundtrip) |
+[Validation records](validation.en.md) · [Acceptance and reproduction](testing.en.md#acceptance)
+
+| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [Unit tests](testing.en.md) | [Partially verified](validation.en.md#unit-tests)<br>3 selected nodes | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
+| [Tensor serialization and loading](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/index.mdx) | [Partially verified](validation.en.md#roundtrip)<br>1 selected configurations | [Unverified](validation.en.md#roundtrip) | [Unverified](validation.en.md#roundtrip) | [Unverified](validation.en.md#roundtrip) |

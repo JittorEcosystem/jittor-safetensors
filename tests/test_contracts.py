@@ -49,7 +49,7 @@ def test_template_anchors_and_order(en):
     assert matrix.index('#unit-tests')<matrix.index('#roundtrip')
     for ident in ['unit-tests','roundtrip']:assert f'id="{ident}"' in details
     assert 'CUDA' in matrix and 'Ascend' in matrix
-    assert matrix.count('Unverified' if en else '未验证')==9
+    assert matrix.count('Unverified' if en else '未验证')==8
 @pytest.mark.parametrize('key',['upstream_commit','upstream_files_sha256'])
 def test_mismatched_evidence_rejected(key):
     lock,_=upstream.check();r=dict(upstream_commit=lock['commit'],upstream_files_sha256=lock['wheel']['files']);r[key]='bad'
@@ -98,3 +98,25 @@ def test_framework_payload_changes_are_detected(tmp_path,mutation,monkeypatch):
     elif mutation=='missing':p.unlink()
     else:p.write_text('changed')
     with pytest.raises(RuntimeError,match='added, missing or changed'):framework_identity.verify({'jittor':'fixed'})
+
+
+def test_measured_subset_uses_partial_status_and_source_link():
+    runs=json.loads((ROOT/'support/results.json').read_text())['runs']
+    matrix,details=render(runs)
+    assert matrix.count('[部分验证]')==2
+    assert '3 个选定节点' in matrix
+    assert '/docs/source/index.mdx)' in matrix
+    assert details.index('## 单测')<details.index('## 执行摘要')
+    assert all(f'id="execution-{i}"' in details for i in range(len(runs)))
+    for run in runs:
+        for node in run.get('nodes',[]):assert node in details
+
+
+def test_task_names_require_complete_bilingual_mapping(tmp_path,monkeypatch):
+    import support_matrix as module
+    import shutil
+    (tmp_path/'support').mkdir()
+    shutil.copytree(ROOT/'upstream',tmp_path/'upstream')
+    (tmp_path/'support/tasks.json').write_text('{}')
+    monkeypatch.setattr(module,'ROOT',tmp_path)
+    with pytest.raises(ValueError,match='Task names'):module.render([])

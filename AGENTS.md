@@ -1,3 +1,5 @@
 # Repository rules
 
 Synchronize main before editing; preserve local changes. Keep official source bytes and licenses unchanged. Generic tensor behavior belongs in Jittor or jittor-compat; this recipe contains no adapter. CPU and accelerator claims require actual execution and independent reference evidence. Run host tests, inventory/support consistency and packaging checks before committing. Store logs, model files and compilation caches outside the checkout. Keep Chinese and English documentation paired. Generate support/validation with tools/support_matrix.py; retain stable task anchors, unit tests first and per-device evidence links. Stage explicit files only.
+
+Follow the vLLM reader template: one unit-test row first, then an official task/example link; use the source-locked official API tutorial when upstream has no standalone examples. Keep bilingual labels only in `support/tasks.json`. Every row links four device states to task-first validation tables; selected subsets display partial verification. Put detailed execution records after task tables, preserve original evidence, and reject stale generated pages.

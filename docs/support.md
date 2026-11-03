@@ -1,10 +1,12 @@
-# 支持范围
+# 功能与芯片支持
 
-未验证表示缺少匹配的验收证据。状态限定于选定配置；其他芯片独立验收。
+[中文](support.md) · [English](support.en.md)
 
-[测试方法](testing.md) · [验证记录](validation.md)
+点击芯片状态查看已测配置与结果。
 
-| 任务 | CPU | CUDA | ROCm | Ascend |
-| --- | --- | --- | --- | --- |
-| [单测](testing.md) | [选定单测通过](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
-| 张量序列化与加载 | [选定配置已验证](validation.md#roundtrip) | [未验证](validation.md#roundtrip) | [未验证](validation.md#roundtrip) | [未验证](validation.md#roundtrip) |
+[验证记录](validation.md) · [验收标准与复现方法](testing.md#acceptance)
+
+| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [单测](testing.md) | [部分验证](validation.md#unit-tests)<br>3 个选定节点 | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [张量序列化与加载](https://github.com/huggingface/safetensors/blob/a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6/docs/source/index.mdx) | [部分验证](validation.md#roundtrip)<br>1 个选定配置 | [未验证](validation.md#roundtrip) | [未验证](validation.md#roundtrip) | [未验证](validation.md#roundtrip) |

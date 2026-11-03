@@ -1,6 +1,6 @@
 {
   "host": {
-    "passed": 29,
+    "passed": 31,
     "skipped": 0,
     "command": "python -m pytest -q tests"
   },

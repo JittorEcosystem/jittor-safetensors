@@ -1,0 +1,10 @@
+{
+  "unit-tests": {
+    "zh": "单测",
+    "en": "Unit tests"
+  },
+  "roundtrip": {
+    "zh": "张量序列化与加载",
+    "en": "Tensor serialization and loading"
+  }
+}
