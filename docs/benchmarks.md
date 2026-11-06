@@ -20,38 +20,37 @@ python tools/benchmark.py --backend torch --elements 1048576 --warmup 2 --iterat
 
 ## 真实检查点：Jittor 与原生 PyTorch
 
-两个后端使用同一检查点文件、dtype 与设备。文件为本地 Qwen3-0.6B 模型（`model.safetensors`，311 个张量，1,503,300,328 字节，SHA-256 `f47f7117…96874b`）。Jittor 为 2.0.2（`0a23c241`），jittor-compat 为 `b7b64aa9`；原生参考为 PyTorch 2.11.0+cu126 与 safetensors 0.8.0。原生关闭 TF32，Jittor 使用 `cuda_kernel_math='strict'`，两个进程均使用 16 个主机线程，每轮同步并排除预热。测量日期 2026-11-06，设备为 NVIDIA RTX 4090（CUDA）与 AMD EPYC 7763（CPU）。
+两个后端使用同一检查点文件、dtype 与设备。文件为本地 Qwen3-0.6B 模型（`model.safetensors`，311 个张量，1,503,300,328 字节，SHA-256 `f47f7117…96874b`）。Jittor 为 2.0.2，核心与 jittor-compat 均固定为 `0125d9506fd14996f33961d524c3d02aa3450752`（来自 `2.0-refactor-zy` 集成分支头）；原生参考为 PyTorch 2.11.0+cu126 与 safetensors 0.8.0。原生关闭 TF32，Jittor 使用 `cuda_kernel_math='strict'`，两个进程均使用 16 个主机线程，每轮同步并排除预热。测量日期 2026-11-06，设备为 NVIDIA RTX 4090（CUDA）与 AMD EPYC 7763（CPU）。
+
+本页使用的比较模式：
+
+- **模式 A** —— 固定版本 Jittor 默认配置 vs 原生 PyTorch 默认配置（eager），不含候选补丁。Jittor 列即固定于 `0125d95` 的已发布框架。（模式 B 是未进入固定版本的候选兼容修复；本次重新固定后本页已无模式 B 行，原候选数字已成为这些模式 A 结果。）
 
 工作负载：`load_full` 为 `load_file(model, device=...)`；`load_touch` 在加载后对每个张量做归约，使零拷贝加载器也为实际读取字节计时；`save_bytes` 从设备常驻 state dict 调用 `save(...)`；`save_file` 用 `save_file` 写出同一 state dict；`slice_read` 通过 `safe_open().get_slice()` 读取 16 个张量各 128 行；`metadata` 读取全部张量描述符。`--warmup 2 --iterations 5`；表中为中位数，p90 与预热前冷启动单独保留在 JSON 中。抽样张量与文件逐字节比对，内存 `save()` 载荷解码后与源 state dict 比对。
 
 比值 = Jittor 中位数 / PyTorch 中位数；大于 1 表示 Jittor 更慢。MB/s 按 1.503 GB 载荷（或实际读取的切片字节）计算。
 
-本页使用的比较模式：
-
-- **模式 A** —— 固定版本 Jittor 默认配置 vs 原生 PyTorch 默认配置（eager），不含候选补丁；Jittor 列即已发布框架（Jittor 2.0.2 + jittor-compat `b7b64aa9`）。
-- **模式 B** —— 候选 jittor-compat 修复 vs 原生 PyTorch 默认配置（eager）。候选列**不是已发布的固定版本**，也不属于固定框架身份的证据。
-
 ### CPU
 
 | 模式 | 工作负载 | Jittor | PyTorch | 比值 | Jittor MB/s | PyTorch MB/s |
 |:---:|---|---:|---:|---:|---:|---:|
-| A | `load_full` | 1.114 s | 6.86 ms | 162× | 1350 | 219044 |
-| A | `load_touch` | 1.123 s | 0.135 s | 8.30× | 1338 | 11104 |
-| A | `save_bytes` | 3.180 s | 0.513 s | 6.20× | 473 | 2931 |
-| A | `save_file` | 5.941 s | 2.798 s | 2.12× | 253 | 537 |
-| A | `slice_read` | 0.402 s | 0.876 ms | 459× | 10.4 | 4791 |
-| A | `metadata` | 0.195 s | 0.501 ms | 389× | — | — |
+| A | `load_full` | 0.490 s | 7.03 ms | 69.7× | 3069 | 213900 |
+| A | `load_touch` | 0.512 s | 0.151 s | 3.39× | 2934 | 9948 |
+| A | `save_bytes` | 3.393 s | 0.805 s | 4.22× | 443 | 1868 |
+| A | `save_file` | 5.630 s | 2.280 s | 2.47× | 267 | 659 |
+| A | `slice_read` | 4.18 ms | 0.895 ms | 4.67× | 1004 | 4687 |
+| A | `metadata` | 0.754 ms | 0.517 ms | 1.46× | — | — |
 
 ### CUDA（RTX 4090）
 
 | 模式 | 工作负载 | Jittor | PyTorch | 比值 | Jittor MB/s | PyTorch MB/s |
 |:---:|---|---:|---:|---:|---:|---:|
-| A | `load_full` | 1.545 s | 0.336 s | 4.59× | 973 | 4469 |
-| A | `load_touch` | 1.526 s | 0.338 s | 4.52× | 985 | 4450 |
-| A | `save_bytes` | 2.815 s | 0.953 s | 2.95× | 534 | 1578 |
-| A | `save_file` | 5.341 s | 2.748 s | 1.94× | 281 | 547 |
-| A | `slice_read` | 0.269 s | 2.55 ms | 105× | 15.6 | 1644 |
-| A | `metadata` | 0.158 s | 0.555 ms | 285× | — | — |
+| A | `load_full` | 0.473 s | 0.371 s | 1.28× | 3178 | 4054 |
+| A | `load_touch` | 0.473 s | 0.374 s | 1.26× | 3176 | 4015 |
+| A | `save_bytes` | 1.915 s | 1.040 s | 1.84× | 785 | 1446 |
+| A | `save_file` | 4.863 s | 2.414 s | 2.01× | 309 | 623 |
+| A | `slice_read` | 4.34 ms | 2.59 ms | 1.68× | 966 | 1620 |
+| A | `metadata` | 0.740 ms | 0.542 ms | 1.37× | — | — |
 
 复现（每个后端在独立环境中运行；原生环境不得继承 `JITTOR_TORCH_SHIM`）：
 
@@ -67,31 +66,13 @@ python tools/benchmark_checkpoint.py --backend torch --device cuda \
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
-### 候选兼容层修复（模式 B；不是已发布固定版）
+### 框架更新
 
-在同一节点上用作业级覆盖层测量了两项保持语义不变的 jittor-compat 改动：把安装包中的 `jittor` 复制到 `$STATE/candidate`，仅替换 `compat/torch/serialization/safetensors.py`，不修改 venv，也不对候选行声张固定版本的载荷身份；工具会记录覆盖层路径与兼容文件 SHA-256（`73253fda…0e553`）。改动让 `get_slice()` 只读取请求的字节区间，并让 bf16 在加载/保存时保持 16 位、不再经过 float32。上游提案：`uyzhang/jittor` PR #21。这些行属于模式 B；候选列不是已发布的固定版本。
-
-| 模式 | 工作负载 | 固定版 Jittor | 候选修复 | PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
-|:---:|---|---:|---:|---:|---:|---:|
-| B | CUDA `load_full` | 1.545 s | 0.480 s | 0.336 s | 快 3.22× | 慢 1.43× |
-| B | CUDA `load_touch` | 1.527 s | 0.494 s | 0.338 s | 快 3.09× | 慢 1.46× |
-| B | CUDA `save_bytes` | 2.815 s | 1.371 s | 0.953 s | 快 2.05× | 慢 1.44× |
-| B | CUDA `save_file` | 5.341 s | 3.731 s | 2.748 s | 快 1.43× | 慢 1.36× |
-| B | CUDA `slice_read` | 0.2688 s | 4.23 ms | 2.55 ms | 快 63.6× | 慢 1.66× |
-| B | CUDA `metadata` | 158.3 ms | 0.731 ms | 0.555 ms | 快 216× | 慢 1.32× |
-| B | CPU `load_full` | 1.114 s | 0.484 s | 6.86 ms | 快 2.30× | 慢 70.6×（原生 mmap 为零拷贝） |
-| B | CPU `load_touch` | 1.123 s | 0.509 s | 0.135 s | 快 2.21× | 慢 3.76× |
-| B | CPU `save_bytes` | 3.180 s | 1.704 s | 0.513 s | 快 1.87× | 慢 3.32× |
-| B | CPU `save_file` | 5.941 s | 3.959 s | 2.798 s | 快 1.50× | 慢 1.41× |
-| B | CPU `slice_read` | 0.4018 s | 4.07 ms | 0.876 ms | 快 98.6× | 慢 4.65× |
-| B | CPU `metadata` | 194.8 ms | 0.763 ms | 0.501 ms | 快 255× | 慢 1.52× |
-
-候选修复保持载荷字节完全一致（`save()` SHA-256 相同），并通过 11 项切片/编码测试。仍然较慢的部分如实列出：原生 Rust 读取器依旧用 mmap 零拷贝提供元数据与切片，因此候选在 CUDA 上落后 1.3–1.7×（CPU 上 1.5–4.7×），CPU `load_full` 仍是物化与零拷贝的差异。复现方式为原命令加 `--candidate-overlay "$STATE/candidate"`（仅 Jittor 运行）。
+`uyzhang/jittor` PR #21（SafeTensor 惰性区间读取、bf16 直接传输）已合并到固定集成头 `0125d95`，因此其效果属于上表的模式 A，而不是候选覆盖层。`uyzhang/jittor` PR #20（CUDA 拼批放置）也在同一头中，但本检查点测速工具不使用该路径。工具保留 `--candidate-overlay` 供未来候选测量，本页不把候选行作为已发布证据。
 
 ### 结果解读
 
-- **数据完全一致（模式 A 与模式 B）。** 抽样加载张量与文件字节一致，`save()` 在固定版与候选运行中都于两个后端产生相同载荷 SHA-256（`738abe64…4fbc703`），差异只在速度而不在数值。
-- **CPU `load_full` 是零拷贝差异，不是拷贝速度差异。** 原生 CPU `load_file` 返回 mmap 支撑的张量，几乎不读取数据（219 GB/s 来自按需映射）；Jittor 必须物化自有张量。`load_touch` 让两个后端都实际读完所有字节，差距收窄到 8.3×。
-- **部分加载的差距来自固定版本兼容层的实现。** shim 下 `safetensors` 由 jittor-compat 的纯 Python 读取器提供；其 `get_slice()` 调用 `_entry()`，每次访问都会打开文件并读取**整个张量**，而原生 Rust 读取器是惰性的、只读元数据。因此 `metadata` 与 `slice_read` 的差距随张量大小增长（311 个描述符中包含一个 311 MB 张量），而不是反映算术吞吐。
-- **保存较慢源于 bf16 经过 float32。** 兼容层把 bf16 快照成 float32 再编码高 16 位；原生直接复制 bf16 字节。额外的主机转换解释了 2–6× 的保存差距。
-- 上述兼容层差距由 `uyzhang/jittor` PR #21（惰性区间读取、bf16 直接传输）处理，实测效果即上表候选列。它属于 jittor-compat 的改动而非适配器改动，不属于本固定版本表所测范围。
+- **数据完全一致（模式 A）。** 抽样加载张量与文件字节一致，`save()` 在两个后端产生相同载荷 SHA-256（`738abe64…4fbc703`），差异只在速度而不在数值。
+- **CPU `load_full` 是零拷贝差异，不是拷贝速度差异。** 原生 CPU `load_file` 返回 mmap 支撑的张量，几乎不读取数据（214 GB/s 来自按需映射）；Jittor 必须物化自有张量。`load_touch` 让两个后端都实际读完所有字节，差距收窄到 3.4×。
+- **固定版本的读取器已改为惰性。** `get_slice()` 只读取请求的字节区间，元数据不读取载荷，因此固定路径在 CUDA 上比原生 Rust mmap 读取器慢 1.4×（metadata）到 1.7×（slice），CPU 上为 1.5×/4.7×。重新固定之前，急切读取整个张量的实现曾在 CUDA 上慢 285×/105×；该历史比较不属于本表。
+- **保存保持 bf16 16 位。** 固定版本的保存器把 bf16 作为 uint16 传输，并产生与原生相同的载荷字节。剩余 1.8–2.0×（CUDA）与 2.5–4.2×（CPU）的差距来自转换/传输，`save_file` 还包括磁盘 I/O，而不是 dtype 往返。
