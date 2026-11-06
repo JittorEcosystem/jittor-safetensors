@@ -234,6 +234,7 @@ def main():
     parser.add_argument('--verify-tensors', type=int, default=8)
     parser.add_argument('--slice-tensors', type=int, default=16)
     parser.add_argument('--slice-rows', type=int, default=128)
+    parser.add_argument('--candidate-overlay')
     parser.add_argument('--evidence', required=True)
     args = parser.parse_args()
     if min(args.iterations, args.verify_tensors, args.slice_tensors, args.slice_rows) < 1 or args.warmup < 0:
@@ -241,6 +242,8 @@ def main():
     workloads = [item.strip() for item in args.workloads.split(',') if item.strip()]
     if not workloads or set(workloads) - set(WORKLOADS):
         parser.error('unknown workload in ' + args.workloads)
+    if args.candidate_overlay and args.backend != 'jittor':
+        parser.error('--candidate-overlay applies to the Jittor backend only')
     output = outside_output(args.evidence)
     model = str(Path(args.model).expanduser().resolve())
     record = dict(kind='safetensors-checkpoint-benchmark', backend=args.backend,
@@ -253,7 +256,7 @@ def main():
         header_map, base = header(model)
         record.update(model_bytes=Path(model).stat().st_size,
                       model_sha256=sha256_file(model))
-        with runtime_context(args.backend, args.device) as (torch, jt, identity):
+        with runtime_context(args.backend, args.device, args.candidate_overlay) as (torch, jt, identity):
             record.update(identity)
             if args.device == 'cuda':
                 record['device_name'] = torch.cuda.get_device_name(0)
