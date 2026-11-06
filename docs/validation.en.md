@@ -92,8 +92,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 751632384 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-18) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
-| NVIDIA / CUDA | 311 tensors, 751632384 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-19) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
+| CPU | 311 tensors, 751632384 params, warmup 1, iterations 5 | Verified | [Execution result](#execution-18) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
+| NVIDIA / CUDA | 311 tensors, 751632384 params, warmup 1, iterations 5 | Verified | [Execution result](#execution-19) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
 | AMD / ROCm | Not executed (hardware absent) | Unverified | — | No AMD ROCm hardware available; non-blocking for other devices |
 | Ascend | Not executed (hardware absent) | Unverified | — | No Ascend NPU hardware available; non-blocking for other devices |
 
@@ -109,9 +109,9 @@ Host tooling: 54 passed.
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected nodes:
 
@@ -145,13 +145,13 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.000870371 s; exact roundtrip.
+Result: exit 0; median 0.00098722 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
@@ -161,15 +161,15 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.00103006 s; exact roundtrip.
+Result: exit 0; median 0.00107837 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
@@ -181,7 +181,7 @@ Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.00112079 s; exact roundtrip.
+Result: exit 0; median 0.00131415 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
@@ -195,7 +195,7 @@ Device: NVIDIA GeForce RTX 4090.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.001028 s; exact roundtrip.
+Result: exit 0; median 0.00106273 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
@@ -205,9 +205,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -221,9 +221,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
@@ -265,9 +265,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
@@ -281,9 +281,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
@@ -325,9 +325,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 311 tensors, 35552-byte header.
 
@@ -353,9 +353,9 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 311 tensors, 751632384 params, 3006562554→1503300296 bytes.
 
@@ -381,13 +381,13 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
+Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
 
-Result: exit 0; safetensors 1.31132 s, pytorch 1.92277 s, 1.47×; placement verified.
+Result: exit 0; safetensors 0.267685 s, pytorch 1.28528 s, 4.80×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
@@ -397,15 +397,15 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0a23c2410cf3571e15200466b4caf4019f90d8cf`; jittor-compat `b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5`.
+Sources: Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
 
-Compat source: `b7b64aa` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `0125d95` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Device: NVIDIA GeForce RTX 4090.
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
+Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
 
-Result: exit 0; safetensors 1.03877 s, pytorch 1.18772 s, 1.14×; placement verified.
+Result: exit 0; safetensors 0.375683 s, pytorch 1.7469 s, 4.65×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
@@ -415,9 +415,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
+Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
 
-Result: exit 0; safetensors 0.00613357 s, pytorch 0.324993 s, 52.99×; placement verified.
+Result: exit 0; safetensors 0.00612461 s, pytorch 0.18928 s, 30.90×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
@@ -429,8 +429,8 @@ Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
 
 Device: NVIDIA GeForce RTX 4090.
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 3.
+Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
 
-Result: exit 0; safetensors 0.328064 s, pytorch 0.358957 s, 1.09×; placement verified.
+Result: exit 0; safetensors 0.325781 s, pytorch 0.359284 s, 1.10×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
