@@ -62,10 +62,31 @@ python tools/benchmark_checkpoint.py --backend torch --device cuda \
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
+### 候选兼容层修复（不在固定版本中）
+
+在同一节点上用作业级覆盖层测量了两项保持语义不变的 jittor-compat 改动：把安装包中的 `jittor` 复制到 `$STATE/candidate`，仅替换 `compat/torch/serialization/safetensors.py`，不修改 venv，也不对候选行声张固定版本的载荷身份；工具会记录覆盖层路径与兼容文件 SHA-256（`73253fda…0e553`）。改动让 `get_slice()` 只读取请求的字节区间，并让 bf16 在加载/保存时保持 16 位、不再经过 float32。上游提案：`uyzhang/jittor` PR #21。
+
+| 工作负载 | 固定版 Jittor | 候选修复 | PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
+|---|---:|---:|---:|---:|---:|
+| CUDA `load_full` | 1.545 s | 0.480 s | 0.336 s | 快 3.22× | 慢 1.43× |
+| CUDA `load_touch` | 1.527 s | 0.494 s | 0.338 s | 快 3.09× | 慢 1.46× |
+| CUDA `save_bytes` | 2.815 s | 1.371 s | 0.953 s | 快 2.05× | 慢 1.44× |
+| CUDA `save_file` | 5.341 s | 3.731 s | 2.748 s | 快 1.43× | 慢 1.36× |
+| CUDA `slice_read` | 0.2688 s | 4.23 ms | 2.55 ms | 快 63.6× | 慢 1.66× |
+| CUDA `metadata` | 158.3 ms | 0.731 ms | 0.555 ms | 快 216× | 慢 1.32× |
+| CPU `load_full` | 1.114 s | 0.484 s | 6.86 ms | 快 2.30× | 慢 70.6×（原生 mmap 为零拷贝） |
+| CPU `load_touch` | 1.123 s | 0.509 s | 0.135 s | 快 2.21× | 慢 3.76× |
+| CPU `save_bytes` | 3.180 s | 1.704 s | 0.513 s | 快 1.87× | 慢 3.32× |
+| CPU `save_file` | 5.941 s | 3.959 s | 2.798 s | 快 1.50× | 慢 1.41× |
+| CPU `slice_read` | 0.4018 s | 4.07 ms | 0.876 ms | 快 98.6× | 慢 4.65× |
+| CPU `metadata` | 194.8 ms | 0.763 ms | 0.501 ms | 快 255× | 慢 1.52× |
+
+候选修复保持载荷字节完全一致（`save()` SHA-256 相同），并通过 11 项切片/编码测试。仍然较慢的部分如实列出：原生 Rust 读取器依旧用 mmap 零拷贝提供元数据与切片，因此候选在 CUDA 上落后 1.3–1.7×（CPU 上 1.5–4.7×），CPU `load_full` 仍是物化与零拷贝的差异。复现方式为原命令加 `--candidate-overlay "$STATE/candidate"`（仅 Jittor 运行）。
+
 ### 结果解读
 
 - **数据完全一致。** 抽样加载张量与文件字节一致，`save()` 在两个后端产生相同载荷 SHA-256（`738abe64…4fbc703`），差异只在速度而不在数值。
 - **CPU `load_full` 是零拷贝差异，不是拷贝速度差异。** 原生 CPU `load_file` 返回 mmap 支撑的张量，几乎不读取数据（219 GB/s 来自按需映射）；Jittor 必须物化自有张量。`load_touch` 让两个后端都实际读完所有字节，差距收窄到 8.3×。
 - **部分加载的差距来自固定版本兼容层的实现。** shim 下 `safetensors` 由 jittor-compat 的纯 Python 读取器提供；其 `get_slice()` 调用 `_entry()`，每次访问都会打开文件并读取**整个张量**，而原生 Rust 读取器是惰性的、只读元数据。因此 `metadata` 与 `slice_read` 的差距随张量大小增长（311 个描述符中包含一个 311 MB 张量），而不是反映算术吞吐。
 - **保存较慢源于 bf16 经过 float32。** 兼容层把 bf16 快照成 float32 再编码高 16 位；原生直接复制 bf16 字节。额外的主机转换解释了 2–6× 的保存差距。
-- 保持语义不变的兼容层优化（惰性切片读取、bf16 直接传输）是缩小部分加载差距的实测方向；它属于 Jittor/jittor-compat 的改动而非适配器改动，与本固定版本表分开跟踪。
+- 上述兼容层差距由 `uyzhang/jittor` PR #21（惰性区间读取、bf16 直接传输）处理，实测效果即上表候选列。它属于 jittor-compat 的改动而非适配器改动，不属于本固定版本表所测范围。

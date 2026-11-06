@@ -1,7 +1,7 @@
 """Fail-closed installed package identity and CPU/CUDA execution context."""
 from contextlib import contextmanager, ExitStack
 from importlib import metadata
-import json,os,platform,sys
+import hashlib,json,os,platform,sys
 from pathlib import Path
 from upstream_inventory import ROOT,inventory,check
 import framework_identity
@@ -37,8 +37,16 @@ def sync(torch,jt):
     if jt is not None:jt.sync_all()
 
 @contextmanager
-def runtime_context(backend,device='cpu'):
+def runtime_context(backend,device='cpu',candidate_overlay=None):
     if device not in ('cpu','cuda'):raise ValueError('This execution recipe admits CPU and CUDA only')
+    overlay=None
+    if candidate_overlay:
+        # Job-scoped source overlay: the caller copied the pinned package and
+        # applied a candidate compat patch. The pinned payload identity is
+        # intentionally not claimed; the overlay path and file hash are recorded.
+        overlay=Path(candidate_overlay).expanduser().resolve()
+        if not (overlay/'jittor/__init__.py').is_file():raise ValueError('candidate overlay lacks jittor/__init__.py')
+        sys.path.insert(0,str(overlay))
     lock,_=check();config=json.loads((ROOT/'compatibility.json').read_text())
     if backend=='jittor':os.environ['JITTOR_TORCH_SHIM']='1'
     elif os.environ.get('JITTOR_TORCH_SHIM')=='1':raise RuntimeError('native reference inherits shim')
@@ -47,12 +55,12 @@ def runtime_context(backend,device='cpu'):
     if device=='cuda' and backend=='torch' and not torch.cuda.is_available():raise RuntimeError('CUDA requested but native torch sees no device')
     if backend=='jittor':
         import jittor as jt
-        for name in ('jittor','jittor-compat'):
+        for name in (('jittor','jittor-compat') if overlay is None else ()):
             dist=metadata.distribution(name);direct=json.loads(dist.read_text('direct_url.json') or '{}')
             wanted=config['framework'].get('compat_commit',config['framework']['commit']) if name=='jittor-compat' else config['framework']['commit']
             if dist.version!=config['framework']['version'] or wanted not in direct.get('url','') and direct.get('vcs_info',{}).get('commit_id')!=wanted:raise RuntimeError('framework source/version differs from recipe')
     framework_commits={'jittor':config['framework']['commit'],'jittor-compat':config['framework'].get('compat_commit',config['framework']['commit'])}
-    framework_before=framework_identity.verify(framework_commits) if jt else None
+    framework_before=framework_identity.verify(framework_commits) if jt and overlay is None else None
     validate_owner(torch,backend,jt or sys.modules.get('jittor'))
     with ExitStack() as stack:
         before=None
@@ -61,7 +69,11 @@ def runtime_context(backend,device='cpu'):
         probe=torch.ones(4,device=device)
         if probe.device.type!=device or (probe+probe).sum().item()!=8:raise RuntimeError(device+' device probe failed')
         sync(torch,jt)
-        identity=dict(backend=backend,device=device,hardware=cpu_name(),tensor_owner=torch.Tensor.__module__,versions={'safetensors':metadata.version('safetensors'),'torch':str(torch.__version__)},upstream_commit=lock['commit'],upstream_files_sha256=installed_upstream(lock),framework_commit=config['framework']['commit'] if jt else None,compat_commit=config['framework'].get('compat_commit',config['framework']['commit']) if jt else None,fallback_before=before,framework_payload_sha256=framework_before)
+        candidate=None
+        if jt is not None and overlay is not None:
+            codec=Path(jt.__file__).resolve().parent/'compat/torch/serialization/safetensors.py'
+            candidate=dict(overlay=str(overlay),jittor_file=str(Path(jt.__file__).resolve()),compat_file=str(codec),compat_sha256=hashlib.sha256(codec.read_bytes()).hexdigest(),base_commit=config['framework']['commit'])
+        identity=dict(backend=backend,device=device,hardware=cpu_name(),tensor_owner=torch.Tensor.__module__,versions={'safetensors':metadata.version('safetensors'),'torch':str(torch.__version__)},upstream_commit=lock['commit'],upstream_files_sha256=installed_upstream(lock),framework_commit=None if candidate else (config['framework']['commit'] if jt else None),compat_commit=None if candidate else (config['framework'].get('compat_commit',config['framework']['commit']) if jt else None),fallback_before=before,framework_payload_sha256=framework_before,candidate_overlay=candidate)
         if device=='cuda':
             try:identity['device_name']=torch.cuda.get_device_name(0)
             except Exception:identity['device_name']=None
@@ -73,7 +85,7 @@ def runtime_context(backend,device='cpu'):
         try:yield torch,jt,identity
         finally:
             sync(torch,jt)
-            if jt and framework_identity.verify(framework_commits)!=framework_before:raise RuntimeError('framework changed during execution')
+            if jt and overlay is None and framework_identity.verify(framework_commits)!=framework_before:raise RuntimeError('framework changed during execution')
             if installed_upstream(lock)!=identity['upstream_files_sha256']:raise RuntimeError('upstream changed during execution')
             identity['fallback_after']=int(jt.core.backend_fallback_count()) if jt else None
             if jt and identity['fallback_after']!=before:raise RuntimeError('backend fallback occurred')
