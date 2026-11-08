@@ -109,9 +109,9 @@
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定节点：
 
@@ -145,13 +145,13 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00098722 s; 精确往返。
+结果：exit 0; median 0.0009206 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
@@ -161,15 +161,15 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00107837 s; 精确往返。
+结果：exit 0; median 0.000818021 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
@@ -181,7 +181,7 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00131415 s; 精确往返。
+结果：exit 0; median 0.00105439 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
 
@@ -195,7 +195,7 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：float32, [12], 120 bytes.
 
-结果：exit 0; median 0.00106273 s; 精确往返。
+结果：exit 0; median 0.000958897 s; 精确往返。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
 
@@ -205,9 +205,9 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：2 个张量，切片 [6, 2]，264 字节.
 
@@ -221,9 +221,9 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
@@ -265,9 +265,9 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：共享 Linear，保存 2 个键，272 字节.
 
@@ -281,9 +281,9 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
@@ -325,9 +325,9 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：311 个张量，头部 35552 字节.
 
@@ -353,9 +353,9 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：311 个张量，751632384 参数，3006562554→1503300296 字节.
 
@@ -381,13 +381,13 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 5.
 
-结果：exit 0; safetensors 0.267685 s, pytorch 1.28528 s, 4.80×; 设备放置已验证。
+结果：exit 0; safetensors 0.285514 s, pytorch 1.60117 s, 5.61×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
@@ -397,15 +397,15 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 版本：Safetensors 0.8.0; Torch API 2.0.2.
 
-源码：Jittor `0125d9506fd14996f33961d524c3d02aa3450752`; jittor-compat `0125d9506fd14996f33961d524c3d02aa3450752`.
+源码：Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
 
-compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
+compat 来源：`0fa1e0a`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)）。
 
 设备：NVIDIA GeForce RTX 4090.
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 5.
 
-结果：exit 0; safetensors 0.375683 s, pytorch 1.7469 s, 4.65×; 设备放置已验证。
+结果：exit 0; safetensors 0.352186 s, pytorch 2.00243 s, 5.69×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；Jittor fallback 无增加。
 
@@ -417,7 +417,7 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 5.
 
-结果：exit 0; safetensors 0.00612461 s, pytorch 0.18928 s, 30.90×; 设备放置已验证。
+结果：exit 0; safetensors 0.00590154 s, pytorch 0.194193 s, 32.91×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。
 
@@ -431,6 +431,6 @@ compat 来源：`0125d95`，来自 `2.0-refactor-zy` 集成分支（[Jittor/jitt
 
 选定配置：311 个张量，751632384 参数，预热 1，迭代 5.
 
-结果：exit 0; safetensors 0.325781 s, pytorch 0.359284 s, 1.10×; 设备放置已验证。
+结果：exit 0; safetensors 0.31528 s, pytorch 0.350855 s, 1.11×; 设备放置已验证。
 
 证据：执行前后校验固定上游完整文件；独立原生 Torch 环境。

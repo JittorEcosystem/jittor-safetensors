@@ -1,6 +1,6 @@
 {
   "jittor": {
-    "commit": "0125d9506fd14996f33961d524c3d02aa3450752",
+    "commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
     "files": {
       "__init__.py": "f0e0ca442a7f4c6daa6dcb01ae510b47171c8111c5df36f8d6a65a67b48ecf84",
       "__init__.pyi": "ec555481ece40893ec610d6599944380c279373740626721326dee4f0f22ed20",
@@ -387,7 +387,7 @@
       "backends/cuda/kernels/nn/complex_views.py": "6808a7d365071a710dbbfd82ba3c095d230bda8a37b3cec50143f355b784dbe0",
       "backends/cuda/kernels/nn/cudnn_attention_cuda.py": "bf5bc99b1d9419bd3fb2d77c008e65e7554178fa4bd535043250e730dfddfe74",
       "backends/cuda/kernels/nn/cudnn_sdpa.cc": "3843dd840c64bc0a1d12a9b7b49c45e2bfe977199ad473f97556da8f832cf6e4",
-      "backends/cuda/kernels/nn/depthwise.py": "a31b720866d122c6d49d2ea3ced94d3b31c3efdce1a0b9cd7b23ca23e515a8ec",
+      "backends/cuda/kernels/nn/depthwise.py": "a9c26c03c2ae3b49bac3bd2d6dfd8e0e5292023ebc1a587c7e94863b1dc749c0",
       "backends/cuda/kernels/nn/dual_grid.py": "cfc26273f7db3e28df64dcfe2ede00db53a0ac91ee2adb0d72755f3033251de8",
       "backends/cuda/kernels/nn/flash_attention_cuda.py": "536557a5acdf24e51974cf26f0649c24f9f0618d4da0f6285987b23741a7863a",
       "backends/cuda/kernels/nn/full_reduce_cuda.py": "b01f2177624e3f33d36144867ff6b27ad825baf5ea164545ead6d9398affde60",
@@ -1190,7 +1190,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "0125d9506fd14996f33961d524c3d02aa3450752",
+    "commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
@@ -1321,7 +1321,7 @@
       "torch/installers/cuda/__init__.py": "86a4f521482159f8dccb6615b858cf262539c7febd89f10e10260180444bb711",
       "torch/installers/cuda/api.py": "f3f75a64346d0854a053df69bb6ccdf6229aeacf5007f6b8b527e7bfdc67d8eb",
       "torch/installers/cuda/bindings.py": "a271c68140c217e547ccb062ba1bc2e0228bd0ef3f1d7a21abe94e1acf819b14",
-      "torch/installers/data.py": "195ad81f14f491468a9c2ea3bb4647fa8a2a4a50155479291802c1af6bee1bc1",
+      "torch/installers/data.py": "085cc0afb2191b8106e242512eebb5de220b64edae0eb1adb827b77356bd8ec0",
       "torch/installers/distributed.py": "3552b740c727ebada9fd647e90794ea1962e5fe397ddbff45d795dd08103d39a",
       "torch/installers/distributions.py": "f6f81d2e2c04693935d90a1b7a4adb31e88cf18d7d4cccb73ed56812bee34e9d",
       "torch/installers/export.py": "a39558ac425218edbd24045f1f1dd5e0511dd9e8a64824e458b15b4929447510",
@@ -1387,7 +1387,7 @@
       "torch/publication.py": "67a7de7650d9418d6c4c2cd089fb3320483a1a94ec3738701c55a903ccc6486b",
       "torch/serialization/__init__.py": "4c8423ce415e456c34a929092dd6371b404d7da3faf4455f9d6c0ee3b62ae898",
       "torch/serialization/portable.py": "cc4ebc2b70b654ee417761347fcc315eb3e0ff36cdd041c4b443ccd4fd9d7281",
-      "torch/serialization/safetensors.py": "024666db9138d235a690d8ec898467cc2c087681a39814182717c28b688f91ba",
+      "torch/serialization/safetensors.py": "d8133ebba38ee59a618f5bdf830134063ce7c38da462e3a4cca84cce9dd39dcd",
       "torch/serialization/security.py": "55e807ea9e073d197a2b1fa046d30139135b66d819280961ea241612e2d869d2",
       "torch/serialization/torch_archive.py": "5642d7d1bb755a69ab9c17a7d84ba075788d0fb33d6e163c2f6cb9f6dccf5722",
       "torch/tensor_object_state.py": "9b7f197145be7f5cc99c8dfa0ff6cee6677e7544e0e4e733139eaeb1c10d503a",
