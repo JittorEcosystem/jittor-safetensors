@@ -1,7 +1,19 @@
 """Verify the complete byte-preserved source selection and regenerate its catalog."""
-import argparse, ast, hashlib, json
+import argparse, ast, hashlib, json, platform
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+
+def wheels(lock):
+    """Every admitted official wheel; the first entry remains the canonical CPU one."""
+    return [lock['wheel'], *lock.get('additional_wheels', [])]
+
+def platform_wheel(lock):
+    """Select the admitted wheel for this machine and fail closed for others."""
+    machine=platform.machine().lower()
+    tag='x86_64' if machine in ('x86_64','amd64') else 'aarch64' if machine in ('aarch64','arm64') else machine
+    for wheel in wheels(lock):
+        if tag in wheel['platform'].split():return wheel
+    raise ValueError('unadmitted platform: '+machine)
 def inventory(root):
     result={}
     for p in sorted(root.rglob('*')):

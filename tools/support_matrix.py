@@ -1,6 +1,6 @@
 """Generate compact support and readable validation from locked execution records."""
 import argparse,json
-from upstream_inventory import ROOT,check
+from upstream_inventory import ROOT,check,wheels
 from run_upstream_tests import passed_nodes
 import framework_identity
 TASK_SOURCES = {
@@ -27,15 +27,14 @@ INTEGRATION = {
 APPLICABLE_DEVICES = {'official-tests': ('cpu',), 'metadata': ('cpu',), 'conversion': ('cpu',)}
 # Missing accelerator hardware is an unverified device, not a blocker for the
 # other devices: each cell is judged by its own evidence.
-HARDWARE_ABSENT = {'rocm': ('无可用 AMD ROCm 硬件；不影响其他设备', 'No AMD ROCm hardware available; non-blocking for other devices'),
-                   'ascend': ('无可用 Ascend NPU 硬件；不影响其他设备', 'No Ascend NPU hardware available; non-blocking for other devices')}
+HARDWARE_ABSENT = {'rocm': ('无可用 AMD ROCm 硬件；不影响其他设备', 'No AMD ROCm hardware available; non-blocking for other devices')}
 # Configurations outside each task's declared representative scope. These are
 # scope statements, not reasons that a covered configuration is partial.
 UNCOVERED = {
     'unit-tests': ('声明范围为三个选定官方节点；其余官方测试与分布式节点不在本次范围',
                    'Declared scope is the three selected official nodes; remaining official tests and distributed nodes are out of scope'),
-    'roundtrip': ('声明范围为 float32 3×4 的 CPU/CUDA 往返；其他 dtype、规模与后端不在本次范围',
-                  'Declared scope is the float32 3x4 roundtrip on CPU/CUDA; other dtypes, sizes and backends are out of scope'),
+    'roundtrip': ('声明范围为 float32 3×4 的 CPU/CUDA/Ascend 往返；其他 dtype、规模与后端不在本次范围',
+                  'Declared scope is the float32 3x4 roundtrip on CPU/CUDA/Ascend; other dtypes, sizes and backends are out of scope'),
     'partial-loading': ('声明范围为 [6,4] 张量的 [:, :2] 切片；其他切片、dtype 与后端不在本次范围',
                         'Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope'),
     'shared-weights': ('声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围',
@@ -67,9 +66,10 @@ MATCH_KEYS = {
 }
 CORRECTNESS = {'reload_exact':True,'forward_equal':True,'storage_shared':True,'local_matches':True,'exact':True}
 def validate(record,lock):
-    if record['upstream_commit']!=lock['commit'] or record.get('upstream_files_sha256')!=lock['wheel']['files']:raise ValueError('evidence source mismatch')
+    if record['upstream_commit']!=lock['commit'] or record.get('upstream_files_sha256') not in [wheel['files'] for wheel in wheels(lock)]:raise ValueError('evidence source mismatch')
     if record.get('versions',{}).get('safetensors')!=lock['version']:raise ValueError('evidence upstream version mismatch')
-    if record['device'] not in ('cpu','cuda') or record['backend'] not in ('jittor','torch'):raise ValueError('unadmitted execution recipe')
+    if record['device'] not in ('cpu','cuda','ascend') or record['backend'] not in ('jittor','torch'):raise ValueError('unadmitted execution recipe')
+    if record['device']=='ascend' and not record.get('device_name'):raise ValueError('Ascend evidence lacks a physical device name')
     if record['backend']=='jittor':
         if record.get('framework_payload_sha256')!=framework_identity.expected_digests():raise ValueError('framework runtime payload differs')
         config=json.loads((ROOT/'compatibility.json').read_text())

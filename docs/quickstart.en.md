@@ -23,3 +23,15 @@ python tools/run_upstream_tests.py --backend jittor --evidence "$STATE/official.
 ```
 
 Create a separate native reference environment with `.[test]` and native PyTorch, without shim environment variables. Serialization uses the official API; see the [upstream guide](upstream-guide.en.md).
+
+## Ascend NPU
+
+Source the CANN toolkit environment before importing Jittor so the ACL backend is registered, then select `ascend` for both the shim and the native reference:
+
+```bash
+source "$ASCEND_TOOLKIT_HOME/set_env.sh"
+python tools/run_workflow.py --task roundtrip --backend jittor --device ascend --warmup 0 --iterations 1 --evidence "$STATE/roundtrip-jittor.json"
+python tools/run_workflow.py --task roundtrip --backend torch  --device ascend --warmup 0 --iterations 1 --evidence "$STATE/roundtrip-torch.json"
+```
+
+The Jittor run records `npu` placements as the `ascend` device and binds evidence to the physical chip name read from `npu-smi`. The native reference needs `torch_npu` in its own environment; evidence only counts when both runs agree on every correctness field.

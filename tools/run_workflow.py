@@ -6,7 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from _runtime import outside_output, runtime_context
+from _runtime import outside_output, runtime_context, torch_device
 from upstream_inventory import ROOT
 
 def examples():
@@ -35,7 +35,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task', required=True, choices=sorted(examples()))
     parser.add_argument('--backend', required=True, choices=['jittor', 'torch'])
-    parser.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
+    parser.add_argument('--device', choices=['cpu', 'cuda', 'ascend'], default='cpu')
     parser.add_argument('--evidence', required=True)
     parser.add_argument('--model', help='source-locked checkpoint for metadata/conversion/loading-benchmark')
     parser.add_argument('--warmup', type=int, default=1)
@@ -60,8 +60,13 @@ def main():
         with runtime_context(args.backend, args.device) as (torch, jt, live_identity):
             identity = live_identity
             record.update(identity)
-            result = workflow(torch=torch, jt=jt, device=args.device, workdir=workdir,
+            physical = torch_device(args.device)
+            result = workflow(torch=torch, jt=jt, device=physical, workdir=workdir,
                               model=model, warmup=args.warmup, iterations=args.iterations)
+            placement = result.get('placement')
+            if isinstance(placement, dict) and physical != args.device:
+                result['placement'] = {key: args.device if value == physical else value
+                                       for key, value in placement.items()}
             record.update(result)
             if result.get('ok') is not True:
                 raise RuntimeError('tutorial workflow assertions failed')
