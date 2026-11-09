@@ -9,8 +9,8 @@ Safetensors 在 Jittor compat 上的固定版本接入与验收仓库：保留�
 | 组件 | 固定版本 |
 | --- | --- |
 | Safetensors | 0.8.0 / `a406ca3` |
-| Jittor core | 2.0.2 / `0a23c24` |
-| jittor-compat | 2.0.2 / `b7b64aa`（`2.0-refactor-zy` 集成分支） |
+| Jittor core | 2.0.2 / `e9f936937565`（本地集成提交） |
+| jittor-compat | 2.0.2 / `e9f936937565`（本地集成提交） |
 | Python | 3.10+；当前执行器验证 Linux x86_64 官方 wheel |
 
 芯片与选定配置见[支持范围](docs/support.md)。本仓库无需私有 adapter；通用兼容修复回主仓。

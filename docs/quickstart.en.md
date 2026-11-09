@@ -1,5 +1,7 @@
 # Quickstart
 
+This working branch uses a local integration commit. Install the local wheel delivery described below; its source archive, Git bundle and manifest preserve the full source identity.
+
 Install a C++ compiler and complete development headers for the active Python. Jittor compiles on first use. CPU is the default; state and compilation caches live outside the checkout, configurable with `STATE`.
 
 ```bash
@@ -35,3 +37,7 @@ python tools/run_workflow.py --task roundtrip --backend torch  --device ascend -
 ```
 
 The Jittor run records `npu` placements as the `ascend` device and binds evidence to the physical chip name read from `npu-smi`. The native reference needs `torch_npu` in its own environment; evidence only counts when both runs agree on every correctness field.
+
+## Local wheel delivery
+
+An unpublished framework integration commit can be delivered as source and wheels. For that delivery, use its `install.py` to install the supplied core/compat and integration wheels into an independent environment with the pinned upstream dependencies, then source its `activate.sh`. The installer verifies artifact hashes and avoids resolving unpublished GitHub archive URLs. Treat the full commit in this repository's compatibility configuration and the Git-derived runtime locks as the source identity.

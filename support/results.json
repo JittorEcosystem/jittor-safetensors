@@ -15,13 +15,13 @@
       "backend": "jittor",
       "device": "cpu",
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -37,12 +37,12 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
       "fallback_after": 0,
@@ -134,13 +134,13 @@
       "backend": "torch",
       "device": "cpu",
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_files_sha256": {
         "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
@@ -243,14 +243,14 @@
       "backend": "jittor",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -267,12 +267,12 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
       "shape": [
@@ -282,14 +282,12 @@
       "seed": 0,
       "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
       "payload_bytes": 120,
-      "median_seconds": 0.0009206004906445742,
+      "median_seconds": 0.000464131822809577,
       "seconds": [
-        0.02140342292841524,
-        0.0013035449665039778,
-        0.0008663279004395008,
-        0.0008993999799713492,
-        0.0009418010013177991,
-        0.0008445370476692915
+        0.007241884246468544,
+        0.0005404958501458168,
+        0.0003877677954733372,
+        0.00034937169402837753
       ],
       "placement": {
         "input": "cpu",
@@ -311,14 +309,14 @@
       "backend": "jittor",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -335,15 +333,15 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
+      "device_name": "NVIDIA A800 80GB PCIe",
       "shape": [
         12
       ],
@@ -351,87 +349,16 @@
       "seed": 0,
       "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
       "payload_bytes": 120,
-      "median_seconds": 0.000818021479062736,
+      "median_seconds": 0.0006520906463265419,
       "seconds": [
-        0.013717744033783674,
-        0.0008235069690272212,
-        0.0008125359890982509,
-        0.0007802250329405069,
-        0.0007415529107674956,
-        0.0010042779613286257
+        0.007091247942298651,
+        0.0007736566476523876,
+        0.0005305246450006962,
+        0.00047445064410567284
       ],
       "placement": {
         "input": "cpu",
         "output": "cuda"
-      },
-      "assertions": [
-        "exact values",
-        "shape",
-        "dtype",
-        "device"
-      ],
-      "exact": true,
-      "ok": true,
-      "fallback_after": 0,
-      "exit_code": 0
-    },
-    {
-      "kind": "roundtrip",
-      "backend": "jittor",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 5,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "fallback_before": 0,
-      "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
-      },
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "shape": [
-        12
-      ],
-      "dtype": "float32",
-      "seed": 0,
-      "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
-      "payload_bytes": 120,
-      "median_seconds": 0.0024487506598234177,
-      "seconds": [
-        2.454471710138023,
-        0.0055742934346199036,
-        0.0024270648136734962,
-        0.002275136299431324,
-        0.002470436505973339,
-        0.0023012952879071236
-      ],
-      "placement": {
-        "input": "cpu",
-        "output": "ascend"
       },
       "assertions": [
         "exact values",
@@ -449,14 +376,14 @@
       "backend": "torch",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -483,14 +410,12 @@
       "seed": 0,
       "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
       "payload_bytes": 120,
-      "median_seconds": 0.0010543879470787942,
+      "median_seconds": 0.00030683260411024094,
       "seconds": [
-        0.002466442994773388,
-        0.0010809729574248195,
-        0.0010240160627290606,
-        0.0009857940021902323,
-        0.0011185150360688567,
-        0.001027802936732769
+        0.0007375916466116905,
+        0.00036215921863913536,
+        0.0002515059895813465,
+        0.00024039391428232193
       ],
       "placement": {
         "input": "cpu",
@@ -512,14 +437,14 @@
       "backend": "torch",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.6.0+cu124",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -539,7 +464,7 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
+      "device_name": "NVIDIA A800 80GB PCIe",
       "shape": [
         12
       ],
@@ -547,81 +472,16 @@
       "seed": 0,
       "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
       "payload_bytes": 120,
-      "median_seconds": 0.0009588974644429982,
+      "median_seconds": 0.0023969721514731646,
       "seconds": [
-        0.002771439030766487,
-        0.0009806440211832523,
-        0.0009254589676856995,
-        0.0009235159959644079,
-        0.0009644730016589165,
-        0.0009533219272270799
+        0.0028759906999766827,
+        0.0023084101267158985,
+        0.0023977290838956833,
+        0.002396215219050646
       ],
       "placement": {
         "input": "cpu",
         "output": "cuda"
-      },
-      "assertions": [
-        "exact values",
-        "shape",
-        "dtype",
-        "device"
-      ],
-      "exact": true,
-      "ok": true,
-      "fallback_after": null,
-      "exit_code": 0
-    },
-    {
-      "kind": "roundtrip",
-      "backend": "torch",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 5,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.10.0+cpu",
-        "numpy": "1.26.4"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": null,
-      "compat_commit": null,
-      "fallback_before": null,
-      "framework_payload_sha256": null,
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "shape": [
-        12
-      ],
-      "dtype": "float32",
-      "seed": 0,
-      "payload_sha256": "73d3507ff4316ea0512516194c938318cc87cfb3aaca506ef58ac7290251dff7",
-      "payload_bytes": 120,
-      "median_seconds": 0.003031257539987564,
-      "seconds": [
-        0.00809581857174635,
-        0.0033644381910562515,
-        0.002918546088039875,
-        0.0031271474435925484,
-        0.0028784973546862602,
-        0.00293536763638258
-      ],
-      "placement": {
-        "input": "cpu",
-        "output": "ascend"
       },
       "assertions": [
         "exact values",
@@ -639,14 +499,14 @@
       "backend": "jittor",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -663,12 +523,12 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
       "file_sha256": "84f82c0cef94f1b264e50557a9a8a709ba20d16ec236d602d6e167d59686fefb",
@@ -708,14 +568,14 @@
       "backend": "jittor",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -732,15 +592,15 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
+      "device_name": "NVIDIA A800 80GB PCIe",
       "file_sha256": "84f82c0cef94f1b264e50557a9a8a709ba20d16ec236d602d6e167d59686fefb",
       "file_bytes": 264,
       "keys": [
@@ -775,87 +635,17 @@
     },
     {
       "kind": "partial-loading",
-      "backend": "jittor",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 5,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "fallback_before": 0,
-      "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
-      },
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "file_sha256": "84f82c0cef94f1b264e50557a9a8a709ba20d16ec236d602d6e167d59686fefb",
-      "file_bytes": 264,
-      "keys": [
-        "attention",
-        "embedding"
-      ],
-      "slice_name": "embedding",
-      "slice_shape": [
-        6,
-        2
-      ],
-      "full_shape": [
-        6,
-        4
-      ],
-      "slice_sha256": "4bca5dbc3cbedd17f4da383eda54510ab42fd5bd085dda3918e87aed35d03ba5",
-      "tensor_sha256": "e2c0a71510b5394df7773b63fb5f54372b84c3564e67811bde7d665be227976d",
-      "placement": {
-        "input": "ascend",
-        "output": "ascend"
-      },
-      "assertions": [
-        "lazy slice values",
-        "slice shape",
-        "whole tensor values",
-        "device"
-      ],
-      "exact": true,
-      "ok": true,
-      "fallback_after": 0,
-      "exit_code": 0
-    },
-    {
-      "kind": "partial-loading",
       "backend": "torch",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -912,14 +702,14 @@
       "backend": "torch",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.6.0+cu124",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -939,7 +729,7 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
+      "device_name": "NVIDIA A800 80GB PCIe",
       "file_sha256": "84f82c0cef94f1b264e50557a9a8a709ba20d16ec236d602d6e167d59686fefb",
       "file_bytes": 264,
       "keys": [
@@ -960,70 +750,6 @@
       "placement": {
         "input": "cuda",
         "output": "cuda"
-      },
-      "assertions": [
-        "lazy slice values",
-        "slice shape",
-        "whole tensor values",
-        "device"
-      ],
-      "exact": true,
-      "ok": true,
-      "fallback_after": null,
-      "exit_code": 0
-    },
-    {
-      "kind": "partial-loading",
-      "backend": "torch",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 5,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.10.0+cpu",
-        "numpy": "1.26.4"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": null,
-      "compat_commit": null,
-      "fallback_before": null,
-      "framework_payload_sha256": null,
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "file_sha256": "84f82c0cef94f1b264e50557a9a8a709ba20d16ec236d602d6e167d59686fefb",
-      "file_bytes": 264,
-      "keys": [
-        "attention",
-        "embedding"
-      ],
-      "slice_name": "embedding",
-      "slice_shape": [
-        6,
-        2
-      ],
-      "full_shape": [
-        6,
-        4
-      ],
-      "slice_sha256": "4bca5dbc3cbedd17f4da383eda54510ab42fd5bd085dda3918e87aed35d03ba5",
-      "tensor_sha256": "e2c0a71510b5394df7773b63fb5f54372b84c3564e67811bde7d665be227976d",
-      "placement": {
-        "input": "ascend",
-        "output": "ascend"
       },
       "assertions": [
         "lazy slice values",
@@ -1041,14 +767,14 @@
       "backend": "jittor",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -1065,12 +791,12 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
       "file_sha256": "692364e545b2ea4d46c3eaed96ff3a9ce2c985550e3b9b1827083634a1ced5b8",
@@ -1106,14 +832,14 @@
       "backend": "jittor",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -1130,15 +856,15 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
+      "device_name": "NVIDIA A800 80GB PCIe",
       "file_sha256": "692364e545b2ea4d46c3eaed96ff3a9ce2c985550e3b9b1827083634a1ced5b8",
       "file_bytes": 272,
       "saved_keys": [
@@ -1169,83 +895,17 @@
     },
     {
       "kind": "shared-weights",
-      "backend": "jittor",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 5,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "fallback_before": 0,
-      "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
-      },
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "file_sha256": "692364e545b2ea4d46c3eaed96ff3a9ce2c985550e3b9b1827083634a1ced5b8",
-      "file_bytes": 272,
-      "saved_keys": [
-        "a.bias",
-        "a.weight"
-      ],
-      "metadata": {
-        "b.weight": "a.weight",
-        "b.bias": "a.bias"
-      },
-      "reload_exact": true,
-      "forward_equal": true,
-      "storage_shared": true,
-      "placement": {
-        "input": "ascend",
-        "output": "ascend"
-      },
-      "assertions": [
-        "one name per buffer",
-        "alias metadata",
-        "exact reload",
-        "shared storage",
-        "equal forward"
-      ],
-      "ok": true,
-      "fallback_after": 0,
-      "exit_code": 0
-    },
-    {
-      "kind": "shared-weights",
       "backend": "torch",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -1272,8 +932,8 @@
         "a.weight"
       ],
       "metadata": {
-        "b.weight": "a.weight",
-        "b.bias": "a.bias"
+        "b.bias": "a.bias",
+        "b.weight": "a.weight"
       },
       "reload_exact": true,
       "forward_equal": true,
@@ -1298,14 +958,14 @@
       "backend": "torch",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.6.0+cu124",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -1325,67 +985,7 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
-      "file_sha256": "e2d455fb21770dafb92d5c898d0180a4fa0b2296aebcbb5ea779256dbe699c2c",
-      "file_bytes": 272,
-      "saved_keys": [
-        "a.bias",
-        "a.weight"
-      ],
-      "metadata": {
-        "b.bias": "a.bias",
-        "b.weight": "a.weight"
-      },
-      "reload_exact": true,
-      "forward_equal": true,
-      "storage_shared": true,
-      "placement": {
-        "input": "cuda",
-        "output": "cuda"
-      },
-      "assertions": [
-        "one name per buffer",
-        "alias metadata",
-        "exact reload",
-        "shared storage",
-        "equal forward"
-      ],
-      "ok": true,
-      "fallback_after": null,
-      "exit_code": 0
-    },
-    {
-      "kind": "shared-weights",
-      "backend": "torch",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 5,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.10.0+cpu",
-        "numpy": "1.26.4"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": null,
-      "compat_commit": null,
-      "fallback_before": null,
-      "framework_payload_sha256": null,
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
+      "device_name": "NVIDIA A800 80GB PCIe",
       "file_sha256": "7080890d92a6deba8a7a6dfb2e36eb60353ca64948ea4c48634a74784df2c215",
       "file_bytes": 272,
       "saved_keys": [
@@ -1393,15 +993,15 @@
         "a.weight"
       ],
       "metadata": {
-        "b.bias": "a.bias",
-        "b.weight": "a.weight"
+        "b.weight": "a.weight",
+        "b.bias": "a.bias"
       },
       "reload_exact": true,
       "forward_equal": true,
       "storage_shared": true,
       "placement": {
-        "input": "ascend",
-        "output": "ascend"
+        "input": "cuda",
+        "output": "cuda"
       },
       "assertions": [
         "one name per buffer",
@@ -1419,14 +1019,14 @@
       "backend": "jittor",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -1443,28 +1043,28 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "header_sha256": "8b8df511f3657b3d0e8605ed8cf45e13f1933cb85a654b5ec0863926d1e5160e",
-      "header_bytes": 35552,
-      "tensor_count": 311,
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "header_sha256": "cb2cc00402d57cd7ee7800073f652a1ec58674d2e8c71c9f2709e3731b58bbb3",
+      "header_bytes": 24048,
+      "tensor_count": 206,
       "dtype_counts": {
-        "BF16": 311
+        "F32": 206
       },
-      "params": 751632384,
+      "params": 110106428,
       "metadata": {
         "format": "pt"
       },
       "requests": 2,
-      "fetched_bytes": 35560,
+      "fetched_bytes": 24056,
       "local_matches": true,
       "placement": {
         "input": "cpu",
@@ -1484,14 +1084,14 @@
       "backend": "torch",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -1511,20 +1111,20 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "header_sha256": "8b8df511f3657b3d0e8605ed8cf45e13f1933cb85a654b5ec0863926d1e5160e",
-      "header_bytes": 35552,
-      "tensor_count": 311,
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "header_sha256": "cb2cc00402d57cd7ee7800073f652a1ec58674d2e8c71c9f2709e3731b58bbb3",
+      "header_bytes": 24048,
+      "tensor_count": 206,
       "dtype_counts": {
-        "BF16": 311
+        "F32": 206
       },
-      "params": 751632384,
+      "params": 110106428,
       "metadata": {
         "format": "pt"
       },
       "requests": 2,
-      "fetched_bytes": 35560,
+      "fetched_bytes": 24056,
       "local_matches": true,
       "placement": {
         "input": "cpu",
@@ -1544,14 +1144,14 @@
       "backend": "jittor",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -1568,22 +1168,22 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "converted_values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "bin_bytes": 3006562554,
-      "output_bytes": 1503300296,
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "tensor_count": 206,
+      "params": 110106428,
+      "values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "converted_values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "bin_bytes": 440448477,
+      "output_bytes": 440449744,
       "exact": true,
       "placement": {
         "input": "cpu",
@@ -1603,14 +1203,14 @@
       "backend": "torch",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -1630,14 +1230,14 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "converted_values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "bin_bytes": 1503363089,
-      "output_bytes": 1503300296,
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "tensor_count": 206,
+      "params": 110106428,
+      "values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "converted_values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "bin_bytes": 440491811,
+      "output_bytes": 440449744,
       "exact": true,
       "placement": {
         "input": "cpu",
@@ -1657,14 +1257,14 @@
       "backend": "jittor",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -1681,55 +1281,47 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "dtype": "bfloat16",
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "tensor_count": 206,
+      "params": 110106428,
+      "dtype": "float32",
       "safetensors_seconds": [
-        0.28570432390552014,
-        0.28549197199754417,
-        0.28551433398388326,
-        0.2848885511048138,
-        0.28617263899650425
+        0.17393913632258773,
+        0.09360856609418988,
+        0.0928703211247921
       ],
       "pytorch_seconds": [
-        1.601165751926601,
-        1.6010855209315196,
-        1.6090918160043657,
-        1.6125039069447666,
-        1.6004434360656887
+        0.2995363031513989,
+        0.26383455470204353,
+        0.30356899788603187
       ],
       "safetensors_all_seconds": [
-        0.28559862298425287,
-        0.28570432390552014,
-        0.28549197199754417,
-        0.28551433398388326,
-        0.2848885511048138,
-        0.28617263899650425
+        0.10662363702431321,
+        0.17393913632258773,
+        0.09360856609418988,
+        0.0928703211247921
       ],
       "pytorch_all_seconds": [
-        1.5954049909487367,
-        1.601165751926601,
-        1.6010855209315196,
-        1.6090918160043657,
-        1.6125039069447666,
-        1.6004434360656887
+        0.2710738843306899,
+        0.2995363031513989,
+        0.26383455470204353,
+        0.30356899788603187
       ],
-      "safetensors_median": 0.28551433398388326,
-      "pytorch_median": 1.601165751926601,
-      "speedup": 5.608004787657994,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "tensors_verified": 311,
-      "peak_rss_bytes": 9141547008,
+      "safetensors_median": 0.09360856609418988,
+      "pytorch_median": 0.2995363031513989,
+      "speedup": 3.1998813319071937,
+      "values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "tensors_verified": 206,
+      "peak_rss_bytes": 1903620096,
       "peak_cuda_allocated_bytes": null,
       "placement": {
         "input": "cpu",
@@ -1750,14 +1342,14 @@
       "backend": "jittor",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
         "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4",
         "jittor": "2.0.2",
         "jittor-compat": "2.0.2"
       },
@@ -1774,146 +1366,52 @@
         "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
         "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
       },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
       "fallback_before": 0,
       "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
+        "jittor": "9d3aad6ec2435dd5739226cd45872978da3ea7204c408abbffd36b33ebcf944a",
+        "jittor-compat": "32f4ed667b9c06c65f0826ae0341f56e642924b90755499774cf2833a50cfae6"
       },
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "dtype": "bfloat16",
+      "device_name": "NVIDIA A800 80GB PCIe",
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "tensor_count": 206,
+      "params": 110106428,
+      "dtype": "float32",
       "safetensors_seconds": [
-        0.3609345559962094,
-        0.3518574460176751,
-        0.3523867060430348,
-        0.35218591697048396,
-        0.3521849059034139
+        0.32646086206659675,
+        0.26734313322231174,
+        0.2901792391203344
       ],
       "pytorch_seconds": [
-        2.0246021470520645,
-        1.9999479590915143,
-        2.00198784598615,
-        2.0041645909659564,
-        2.002429711050354
+        0.6033965670503676,
+        0.6329302219673991,
+        0.5388344246894121
       ],
       "safetensors_all_seconds": [
-        0.390815356047824,
-        0.3609345559962094,
-        0.3518574460176751,
-        0.3523867060430348,
-        0.35218591697048396,
-        0.3521849059034139
+        0.34533612383529544,
+        0.32646086206659675,
+        0.26734313322231174,
+        0.2901792391203344
       ],
       "pytorch_all_seconds": [
-        2.0220837669912726,
-        2.0246021470520645,
-        1.9999479590915143,
-        2.00198784598615,
-        2.0041645909659564,
-        2.002429711050354
+        0.6883393689058721,
+        0.6033965670503676,
+        0.6329302219673991,
+        0.5388344246894121
       ],
-      "safetensors_median": 0.35218591697048396,
-      "pytorch_median": 2.002429711050354,
-      "speedup": 5.685717726237685,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "tensors_verified": 311,
-      "peak_rss_bytes": 9662222336,
-      "peak_cuda_allocated_bytes": 3000264704,
+      "safetensors_median": 0.2901792391203344,
+      "pytorch_median": 0.6033965670503676,
+      "speedup": 2.0793926156796667,
+      "values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "tensors_verified": 206,
+      "peak_rss_bytes": 2252345344,
+      "peak_cuda_allocated_bytes": 857110016,
       "placement": {
         "input": "cuda",
         "output": "cuda"
-      },
-      "assertions": [
-        "tensor count",
-        "device placement",
-        "equal values",
-        "pickle load"
-      ],
-      "ok": true,
-      "fallback_after": 0,
-      "exit_code": 0
-    },
-    {
-      "kind": "loading-benchmark",
-      "backend": "jittor",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 3,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.0.2",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0",
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-      "fallback_before": 0,
-      "framework_payload_sha256": {
-        "jittor": "40f2d177006c01b09807bb034d56ada2fdf9426f25aefafd2d93ff7733a2fa1e",
-        "jittor-compat": "68b2df492baa796d8bea85c608b8127c4a1a410b801862c732112efa9978773e"
-      },
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "dtype": "bfloat16",
-      "safetensors_seconds": [
-        2.4283567992970347,
-        2.3761281045153737,
-        2.3311980376020074
-      ],
-      "pytorch_seconds": [
-        6.821212668903172,
-        6.8665232844650745,
-        6.53548136446625
-      ],
-      "safetensors_all_seconds": [
-        2.4292747005820274,
-        2.4283567992970347,
-        2.3761281045153737,
-        2.3311980376020074
-      ],
-      "pytorch_all_seconds": [
-        6.862489806488156,
-        6.821212668903172,
-        6.8665232844650745,
-        6.53548136446625
-      ],
-      "safetensors_median": 2.3761281045153737,
-      "pytorch_median": 6.821212668903172,
-      "speedup": 2.870725974723657,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "tensors_verified": 311,
-      "peak_rss_bytes": 6975021056,
-      "peak_cuda_allocated_bytes": null,
-      "placement": {
-        "input": "ascend",
-        "output": "ascend"
       },
       "assertions": [
         "tensor count",
@@ -1930,14 +1428,14 @@
       "backend": "torch",
       "device": "cpu",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.11.0+cpu",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -1957,47 +1455,39 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "dtype": "bfloat16",
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "tensor_count": 206,
+      "params": 110106428,
+      "dtype": "float32",
       "safetensors_seconds": [
-        0.005998299107886851,
-        0.005854688002727926,
-        0.006013798993080854,
-        0.005901535972952843,
-        0.005878373049199581
+        0.004201547242701054,
+        0.004157806746661663,
+        0.004138602875173092
       ],
       "pytorch_seconds": [
-        0.450347752077505,
-        0.1902657370083034,
-        0.3432587899733335,
-        0.19085236603859812,
-        0.19419282209128141
+        0.26195250172168016,
+        0.10859917709603906,
+        0.13347848504781723
       ],
       "safetensors_all_seconds": [
-        0.0062231250340119,
-        0.005998299107886851,
-        0.005854688002727926,
-        0.006013798993080854,
-        0.005901535972952843,
-        0.005878373049199581
+        0.004095008131116629,
+        0.004201547242701054,
+        0.004157806746661663,
+        0.004138602875173092
       ],
       "pytorch_all_seconds": [
-        0.4966271730372682,
-        0.450347752077505,
-        0.1902657370083034,
-        0.3432587899733335,
-        0.19085236603859812,
-        0.19419282209128141
+        0.17360125295817852,
+        0.26195250172168016,
+        0.10859917709603906,
+        0.13347848504781723
       ],
-      "safetensors_median": 0.005901535972952843,
-      "pytorch_median": 0.19419282209128141,
-      "speedup": 32.90547121652412,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "tensors_verified": 311,
-      "peak_rss_bytes": 3279138816,
+      "safetensors_median": 0.004157806746661663,
+      "pytorch_median": 0.13347848504781723,
+      "speedup": 32.10309982660647,
+      "values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "tensors_verified": 206,
+      "peak_rss_bytes": 1380872192,
       "peak_cuda_allocated_bytes": null,
       "placement": {
         "input": "cpu",
@@ -2018,14 +1508,14 @@
       "backend": "torch",
       "device": "cuda",
       "warmup": 1,
-      "iterations": 5,
-      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "iterations": 3,
+      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
       "tensor_owner": "torch",
       "versions": {
         "safetensors": "0.8.0",
-        "torch": "2.6.0+cu124",
-        "numpy": "2.4.6",
-        "pytest": "9.2.0"
+        "torch": "2.11.0+cu126",
+        "numpy": "1.26.4",
+        "pytest": "7.4.4"
       },
       "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
       "upstream_files_sha256": {
@@ -2045,132 +1535,44 @@
       "fallback_before": null,
       "framework_payload_sha256": null,
       "candidate_overlay": null,
-      "device_name": "NVIDIA GeForce RTX 4090",
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "dtype": "bfloat16",
+      "device_name": "NVIDIA A800 80GB PCIe",
+      "model_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "model_bytes": 440449768,
+      "tensor_count": 206,
+      "params": 110106428,
+      "dtype": "float32",
       "safetensors_seconds": [
-        0.315280226059258,
-        0.32115232793148607,
-        0.31524691393133253,
-        0.32069229905027896,
-        0.3148382609942928
+        0.10961023718118668,
+        0.10865740710869431,
+        0.10938900103792548
       ],
       "pytorch_seconds": [
-        0.3615149729885161,
-        0.35085516097024083,
-        0.34863055602181703,
-        0.34636038402095437,
-        0.38254644302651286
+        0.24156743800267577,
+        0.2184300199151039,
+        0.1797122652642429
       ],
       "safetensors_all_seconds": [
-        0.701809240039438,
-        0.315280226059258,
-        0.32115232793148607,
-        0.31524691393133253,
-        0.32069229905027896,
-        0.3148382609942928
+        0.2654450316913426,
+        0.10961023718118668,
+        0.10865740710869431,
+        0.10938900103792548
       ],
       "pytorch_all_seconds": [
-        0.45499666105024517,
-        0.3615149729885161,
-        0.35085516097024083,
-        0.34863055602181703,
-        0.34636038402095437,
-        0.38254644302651286
+        0.20787474513053894,
+        0.24156743800267577,
+        0.2184300199151039,
+        0.1797122652642429
       ],
-      "safetensors_median": 0.315280226059258,
-      "pytorch_median": 0.35085516097024083,
-      "speedup": 1.1128359217310901,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "tensors_verified": 311,
-      "peak_rss_bytes": 3550801920,
-      "peak_cuda_allocated_bytes": 3006558720,
+      "safetensors_median": 0.10938900103792548,
+      "pytorch_median": 0.2184300199151039,
+      "speedup": 1.9968188560326425,
+      "values_sha256": "80019bb8b4cf45bc268fde788952de57e9a48eb8d48ddbd8f53aa2741edde3cb",
+      "tensors_verified": 206,
+      "peak_rss_bytes": 1627226112,
+      "peak_cuda_allocated_bytes": 883118592,
       "placement": {
         "input": "cuda",
         "output": "cuda"
-      },
-      "assertions": [
-        "tensor count",
-        "device placement",
-        "equal values",
-        "pickle load"
-      ],
-      "ok": true,
-      "fallback_after": null,
-      "exit_code": 0
-    },
-    {
-      "kind": "loading-benchmark",
-      "backend": "torch",
-      "device": "ascend",
-      "warmup": 1,
-      "iterations": 3,
-      "hardware": "aarch64",
-      "tensor_owner": "torch",
-      "versions": {
-        "safetensors": "0.8.0",
-        "torch": "2.10.0+cpu",
-        "numpy": "1.26.4"
-      },
-      "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
-      "upstream_files_sha256": {
-        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
-        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
-        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
-        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
-        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
-        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
-        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
-        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
-        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
-      },
-      "framework_commit": null,
-      "compat_commit": null,
-      "fallback_before": null,
-      "framework_payload_sha256": null,
-      "candidate_overlay": null,
-      "device_name": "Ascend 910B3",
-      "model_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
-      "model_bytes": 1503300328,
-      "tensor_count": 311,
-      "params": 751632384,
-      "dtype": "bfloat16",
-      "safetensors_seconds": [
-        0.40414074901491404,
-        0.35921824164688587,
-        0.36089838575571775
-      ],
-      "pytorch_seconds": [
-        1.1940545430406928,
-        1.1677573202177882,
-        1.1921516973525286
-      ],
-      "safetensors_all_seconds": [
-        0.41111973486840725,
-        0.40414074901491404,
-        0.35921824164688587,
-        0.36089838575571775
-      ],
-      "pytorch_all_seconds": [
-        1.2062294213101268,
-        1.1940545430406928,
-        1.1677573202177882,
-        1.1921516973525286
-      ],
-      "safetensors_median": 0.36089838575571775,
-      "pytorch_median": 1.1921516973525286,
-      "speedup": 3.3032890819286274,
-      "values_sha256": "acbd73f9a4ad2c870c1bffd788e852ca4a371f83d397de54d0616a86a9b9f3c7",
-      "tensors_verified": 311,
-      "peak_rss_bytes": 4413566976,
-      "peak_cuda_allocated_bytes": null,
-      "placement": {
-        "input": "ascend",
-        "output": "ascend"
       },
       "assertions": [
         "tensor count",

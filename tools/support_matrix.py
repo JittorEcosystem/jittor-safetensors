@@ -39,12 +39,12 @@ UNCOVERED = {
                         'Declared scope is the [:, :2] slice of a [6,4] tensor; other slices, dtypes and backends are out of scope'),
     'shared-weights': ('声明范围为共享 Linear 的 save_model/load_model；其他模型结构与后端不在本次范围',
                        'Declared scope is save_model/load_model on a tied Linear; other model structures and backends are out of scope'),
-    'metadata': ('声明范围为 Qwen3-0.6B 检查点的 Range 头部解析；其他检查点与元数据变体不在本次范围',
-                 'Declared scope is Range header parsing of the Qwen3-0.6B checkpoint; other checkpoints and metadata variants are out of scope'),
-    'conversion': ('声明范围为 Qwen3-0.6B 的 pickle→safetensors 转换；其他检查点与源格式不在本次范围',
-                   'Declared scope is pickle-to-safetensors conversion of the Qwen3-0.6B checkpoint; other checkpoints and source formats are out of scope'),
-    'loading-benchmark': ('声明范围为 Qwen3-0.6B 的 load_file 对 torch.load 实测；未声明性能门槛',
-                          'Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared'),
+    'metadata': ('声明范围为 BERT base uncased 检查点的 Range 头部解析；其他检查点与元数据变体不在本次范围',
+                 'Declared scope is Range header parsing of the BERT base uncased checkpoint; other checkpoints and metadata variants are out of scope'),
+    'conversion': ('声明范围为 BERT base uncased 的 pickle→safetensors 转换；其他检查点与源格式不在本次范围',
+                   'Declared scope is pickle-to-safetensors conversion of the BERT base uncased checkpoint; other checkpoints and source formats are out of scope'),
+    'loading-benchmark': ('声明范围为 BERT base uncased 的 load_file 对 torch.load 实测；未声明性能门槛',
+                          'Declared scope is measured load_file versus torch.load on BERT base uncased; no performance threshold is declared'),
 }
 EVIDENCE_KEYS = {
     'roundtrip': ['shape','dtype','seed','payload_sha256','payload_bytes','median_seconds','placement'],
