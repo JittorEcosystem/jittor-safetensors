@@ -66,7 +66,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 35552-byte header | Verified | [Execution result](#execution-14) | Declared scope is Range header parsing of the Qwen3-0.6B checkpoint; other checkpoints and metadata variants are out of scope |
+| CPU | 206 tensors, 24048-byte header | Verified | [Execution result](#execution-14) | Declared scope is Range header parsing of the BERT base uncased checkpoint; other checkpoints and metadata variants are out of scope |
 | NVIDIA / CUDA | Not applicable | Not applicable | — | Not applicable |
 | AMD / ROCm | Not applicable | Not applicable | — | Not applicable |
 | Ascend | Not applicable | Not applicable | — | Not applicable |
@@ -79,7 +79,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 751632384 params, 3006562554→1503300296 bytes | Verified | [Execution result](#execution-16) | Declared scope is pickle-to-safetensors conversion of the Qwen3-0.6B checkpoint; other checkpoints and source formats are out of scope |
+| CPU | 206 tensors, 110106428 params, 440448477→440449744 bytes | Verified | [Execution result](#execution-16) | Declared scope is pickle-to-safetensors conversion of the BERT base uncased checkpoint; other checkpoints and source formats are out of scope |
 | NVIDIA / CUDA | Not applicable | Not applicable | — | Not applicable |
 | AMD / ROCm | Not applicable | Not applicable | — | Not applicable |
 | Ascend | Not applicable | Not applicable | — | Not applicable |
@@ -92,8 +92,8 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 311 tensors, 751632384 params, warmup 1, iterations 5 | Verified | [Execution result](#execution-18) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
-| NVIDIA / CUDA | 311 tensors, 751632384 params, warmup 1, iterations 5 | Verified | [Execution result](#execution-19) | Declared scope is measured load_file versus torch.load on Qwen3-0.6B; no performance threshold is declared |
+| CPU | 206 tensors, 110106428 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-18) | Declared scope is measured load_file versus torch.load on BERT base uncased; no performance threshold is declared |
+| NVIDIA / CUDA | 206 tensors, 110106428 params, warmup 1, iterations 3 | Verified | [Execution result](#execution-19) | Declared scope is measured load_file versus torch.load on BERT base uncased; no performance threshold is declared |
 | AMD / ROCm | Not executed (hardware absent) | Unverified | — | No AMD ROCm hardware available; non-blocking for other devices |
 | Ascend | Not executed (hardware absent) | Unverified | — | No Ascend NPU hardware available; non-blocking for other devices |
 
@@ -105,13 +105,13 @@ Host tooling: 54 passed.
 
 <a id="execution-0"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected nodes:
 
@@ -125,9 +125,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-1"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
 Selected nodes:
 
@@ -141,73 +141,73 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-2"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.0009206 s; exact roundtrip.
+Result: exit 0; median 0.000464132 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-3"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.000818021 s; exact roundtrip.
+Result: exit 0; median 0.000652091 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-4"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.00105439 s; exact roundtrip.
+Result: exit 0; median 0.000306833 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
 <a id="execution-5"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
-Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
 Selected configuration: float32, [12], 120 bytes.
 
-Result: exit 0; median 0.000958897 s; exact roundtrip.
+Result: exit 0; median 0.00239697 s; exact roundtrip.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
 <a id="execution-6"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -217,15 +217,15 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-7"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -235,9 +235,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-8"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -247,11 +247,11 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-9"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
-Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
 Selected configuration: 2 tensors, slice [6, 2], 264 bytes.
 
@@ -261,13 +261,13 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-10"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
@@ -277,15 +277,15 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-11"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
@@ -295,9 +295,9 @@ Evidence: fixed upstream payload checked before and after execution; zero Jittor
 
 <a id="execution-12"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
@@ -307,11 +307,11 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-13"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
-Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
 Selected configuration: tied Linear, 2 saved keys, 272 bytes.
 
@@ -321,116 +321,116 @@ Evidence: fixed upstream payload checked before and after execution; independent
 
 <a id="execution-14"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Selected configuration: 311 tensors, 35552-byte header.
+Selected configuration: 206 tensors, 24048-byte header.
 
-Result: exit 0; 2 range requests, 35560 bytes fetched; header matches the local file.
+Result: exit 0; 2 range requests, 24056 bytes fetched; header matches the local file.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-15"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Selected configuration: 311 tensors, 35552-byte header.
+Selected configuration: 206 tensors, 24048-byte header.
 
-Result: exit 0; 2 range requests, 35560 bytes fetched; header matches the local file.
+Result: exit 0; 2 range requests, 24056 bytes fetched; header matches the local file.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
 <a id="execution-16"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Selected configuration: 311 tensors, 751632384 params, 3006562554→1503300296 bytes.
+Selected configuration: 206 tensors, 110106428 params, 440448477→440449744 bytes.
 
-Result: exit 0; acbd73f9a4ad2c87…; converted values exact.
+Result: exit 0; 80019bb8b4cf45bc…; converted values exact.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-17"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Selected configuration: 311 tensors, 751632384 params, 1503363089→1503300296 bytes.
+Selected configuration: 206 tensors, 110106428 params, 440491811→440449744 bytes.
 
-Result: exit 0; acbd73f9a4ad2c87…; converted values exact.
+Result: exit 0; 80019bb8b4cf45bc…; converted values exact.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
 <a id="execution-18"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CPU
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
+Selected configuration: 206 tensors, 110106428 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 0.285514 s, pytorch 1.60117 s, 5.61×; placement verified.
+Result: exit 0; safetensors 0.0936086 s, pytorch 0.299536 s, 3.20×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-19"></a>
 
-### Jittor / AMD EPYC 7763 64-Core Processor / CUDA
+### Jittor / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
 Versions: Safetensors 0.8.0; Torch API 2.0.2.
 
-Sources: Jittor `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`; jittor-compat `0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5`.
+Sources: Jittor `e9f936937565ecf5608eabaa86b82f91385fcd60`; jittor-compat `e9f936937565ecf5608eabaa86b82f91385fcd60`.
 
-Compat source: `0fa1e0a` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
+Compat source: `e9f9369` from the `2.0-refactor-zy` integration branch ([Jittor/jittor#18074](https://github.com/Jittor/jittor/pull/18074)).
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
+Selected configuration: 206 tensors, 110106428 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 0.352186 s, pytorch 2.00243 s, 5.69×; placement verified.
+Result: exit 0; safetensors 0.290179 s, pytorch 0.603397 s, 2.08×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; zero Jittor fallback.
 
 <a id="execution-20"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CPU
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CPU
 
-Versions: Safetensors 0.8.0; Torch API 2.11.0+cpu.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
+Selected configuration: 206 tensors, 110106428 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 0.00590154 s, pytorch 0.194193 s, 32.91×; placement verified.
+Result: exit 0; safetensors 0.00415781 s, pytorch 0.133478 s, 32.10×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
 
 <a id="execution-21"></a>
 
-### Native PyTorch / AMD EPYC 7763 64-Core Processor / CUDA
+### Native PyTorch / Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz / CUDA
 
-Versions: Safetensors 0.8.0; Torch API 2.6.0+cu124.
+Versions: Safetensors 0.8.0; Torch API 2.11.0+cu126.
 
-Device: NVIDIA GeForce RTX 4090.
+Device: NVIDIA A800 80GB PCIe.
 
-Selected configuration: 311 tensors, 751632384 params, warmup 1, iterations 5.
+Selected configuration: 206 tensors, 110106428 params, warmup 1, iterations 3.
 
-Result: exit 0; safetensors 0.31528 s, pytorch 0.350855 s, 1.11×; placement verified.
+Result: exit 0; safetensors 0.109389 s, pytorch 0.21843 s, 2.00×; placement verified.
 
 Evidence: fixed upstream payload checked before and after execution; independent native Torch runtime.
