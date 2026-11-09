@@ -35,3 +35,5 @@ Tooling regressions: `python -m pytest -q tests`; source and generated pages: `p
 ## Task granularity and priority
 
 Tasks follow independent official tutorial workflows: tensor save/load, lazy slices, shared-weight models, metadata inspection, weight conversion and loading benchmarks. Everyday I/O comes first and performance last; roundtrip evidence applies only to its own task.
+
+After a framework re-pin, installation dependencies, source locks and execution records must identify the same revision. Historical evidence remains in prior Git revisions; current support pages are generated from records accepted by the current validation rules. Device applicability follows the actual data or storage workflow.

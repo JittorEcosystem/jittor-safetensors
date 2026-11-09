@@ -1,5 +1,7 @@
 # Quickstart
 
+This working branch uses a local integration commit. Install the local wheel delivery described below; its source archive, Git bundle and manifest preserve the full source identity.
+
 Install a C++ compiler and complete development headers for the active Python. Jittor compiles on first use. CPU is the default; state and compilation caches live outside the checkout, configurable with `STATE`.
 
 ```bash
@@ -23,3 +25,7 @@ python tools/run_upstream_tests.py --backend jittor --evidence "$STATE/official.
 ```
 
 Create a separate native reference environment with `.[test]` and native PyTorch, without shim environment variables. Serialization uses the official API; see the [upstream guide](upstream-guide.en.md).
+
+## Local wheel delivery
+
+An unpublished framework integration commit can be delivered as source and wheels. For that delivery, use its `install.py` to install the supplied core/compat and integration wheels into an independent environment with the pinned upstream dependencies, then source its `activate.sh`. The installer verifies artifact hashes and avoids resolving unpublished GitHub archive URLs. Treat the full commit in this repository's compatibility configuration and the Git-derived runtime locks as the source identity.

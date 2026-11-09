@@ -1,5 +1,7 @@
 # 快速开始
 
+当前工作分支固定到本地集成提交。请先使用文末的本地 wheel 交付步骤；随附源码归档、Git 增量 bundle 和清单保留完整源码身份。
+
 需要 C++ 编译器与当前 Python 完整开发头文件。首次运行会编译 Jittor。CPU 为默认，状态与编译缓存保存在外部目录，`STATE` 可覆盖。
 
 ```bash
@@ -23,3 +25,7 @@ python tools/run_upstream_tests.py --backend jittor --evidence "$STATE/official.
 ```
 
 独立原生参考环境只安装 `.[test]` 和原生 PyTorch，不继承 shim 环境变量。序列化沿用官方 API，详见[上游指南](upstream-guide.md)。
+
+## 本地 wheel 交付
+
+尚未发布的框架集成提交可以通过源码与 wheel 交付。使用此类交付时，应先准备固定上游依赖的独立环境，再运行交付目录的 `install.py` 安装随附 core/compat 与集成 wheel，并加载其 `activate.sh`。安装器校验产物哈希，避免解析尚未发布的 GitHub 源码 URL。源码身份以本仓兼容性配置中的完整提交及 Git 派生的运行时锁为准。

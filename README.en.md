@@ -9,8 +9,8 @@ Pinned Safetensors integration and acceptance for Jittor compat. Keep the offici
 | Component | Pinned version |
 | --- | --- |
 | Safetensors | 0.8.0 / `a406ca3` |
-| Jittor core | 2.0.2 / `0a23c24` |
-| jittor-compat | 2.0.2 / `b7b64aa` (`2.0-refactor-zy` integration branch) |
+| Jittor core | 2.0.2 / `367faf24d102` (local integration) |
+| jittor-compat | 2.0.2 / `367faf24d102` (local integration) |
 | Python | 3.10+; current runner admits the official Linux x86_64 wheel |
 
 See [support](docs/support.en.md) for devices and selected configurations. No private adapter is required; general compatibility fixes belong in the core repository.
