@@ -197,7 +197,7 @@ def test_candidate_install_recipe_matches_core_and_compat_payload_locks():
     expected={'jittor':config['commit'],'jittor-compat':config['compat_commit']}
     assert set(dependencies)==set(expected)
     for name,commit in expected.items():
-        assert dependencies[name].split('#')[0].endswith('/'+commit+'.zip'),name
+        assert dependencies[name].split('#')[0] == 'https://codeload.github.com/Jittor/jittor/tar.gz/'+commit,name
         assert payloads[name]['commit']==commit,name
         assert ('#subdirectory=compat' in dependencies[name])==(name=='jittor-compat')
 

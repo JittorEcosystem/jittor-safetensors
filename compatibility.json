@@ -8,8 +8,8 @@
   },
   "framework": {
     "version": "2.0.2",
-    "commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-    "compat_commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5"
+    "commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+    "compat_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60"
   },
   "adapter_required": false
 }
