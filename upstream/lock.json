@@ -55,5 +55,24 @@
       "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
       "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
     }
-  }
+  },
+  "additional_wheels": [
+    {
+      "url": "https://files.pythonhosted.org/packages/09/7d/65a7de0af421317bb36a067241e4235fff194eed60b961ed6d3f59a3fc60/safetensors-0.8.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "7a46e5ff292c356d6991e60942ba7f79817682d3a2cef0702136448cb9c4d235",
+      "platform": "manylinux aarch64 CPython >=3.10",
+      "files": {
+        "__init__.py": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
+        "__init__.pyi": "88467818dfbb7a6e4e2d1c085efb1d07cee365d87350ebe85d1d76f9ced6325d",
+        "_safetensors_rust.abi3.so": "8c623b2077a05539bbdeb345edf3970a33597fbda0e3c9f3e1377865c55b3873",
+        "flax.py": "45336342e98cf9dd266774d548ace566b80be7f7e1097f1f166c3a47d6a58771",
+        "mlx.py": "653de51fc3eb87e2f77ebac636d389da0439263dc29a7cfd94e9203910eae5b0",
+        "numpy.py": "3bebdf309762a423a4a0b3b134b7a0b5ad65e8c871d9c7f3c9070975affa75d0",
+        "paddle.py": "5a88fe538a07e2c6b9db59f5ad0294c9e1909a15533ad75912c5cecb13950d85",
+        "py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tensorflow.py": "8c7cbc5c4031726b2d1c3fac26c6616ddbd7d2163c15dbf11bd7493712ae8f9b",
+        "torch.py": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
+      }
+    }
+  ]
 }

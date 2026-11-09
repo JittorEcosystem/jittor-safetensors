@@ -23,3 +23,15 @@ python tools/run_upstream_tests.py --backend jittor --evidence "$STATE/official.
 ```
 
 独立原生参考环境只安装 `.[test]` 和原生 PyTorch，不继承 shim 环境变量。序列化沿用官方 API，详见[上游指南](upstream-guide.md)。
+
+## Ascend NPU
+
+导入 Jittor 前先加载 CANN 工具链环境，使 ACL 后端完成注册；Jittor 与原生参考都使用 `ascend` 设备：
+
+```bash
+source "$ASCEND_TOOLKIT_HOME/set_env.sh"
+python tools/run_workflow.py --task roundtrip --backend jittor --device ascend --warmup 0 --iterations 1 --evidence "$STATE/roundtrip-jittor.json"
+python tools/run_workflow.py --task roundtrip --backend torch  --device ascend --warmup 0 --iterations 1 --evidence "$STATE/roundtrip-torch.json"
+```
+
+Jittor 运行把 `npu` 放置记录为 `ascend` 设备，并用 `npu-smi` 读到的物理芯片名绑定证据。原生参考需要在自己的环境中安装 `torch_npu`；只有两次运行在所有正确性字段上一致时，证据才计入验证。
